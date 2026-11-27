@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Lịch Tập Gym Tăng Cơ &amp; Minh Họa</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><path d='M16 24v16M22 18v28M22 32h20M42 18v28M48 24v16' stroke='white' stroke-width='5' stroke-linecap='round'/></svg>" />
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #131c31;
+      --card-border: #24324d;
+      --border: #24324d;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --accent: rgba(59, 130, 246, 0.14);
+      --error: #ef4444;
+      --warning: #fbbf24;
+      --success: #22c55e;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    html[data-theme="light"] {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: rgba(37, 99, 235, 0.1);
+      --error: #dc2626;
+      --warning: #b45309;
+      --success: #16a34a;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .header {
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+    h1 {
+      margin: 4px 0 4px;
+      font-size: clamp(18px, 3vw, 24px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted-foreground);
+      max-width: 720px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { opacity: 0.78; }
+
+    /* Tabs */
+    .tabs-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 38px;
+      white-space: nowrap;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    /* Day Banner */
+    .banner {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .banner h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .banner p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+    }
+
+    /* Exercise Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1100px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .ex-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
+    }
+    .ex-card.is-done {
+      border-color: var(--success);
+    }
+    .ex-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ex-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .ex-target {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .ex-legend {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .svg-stage {
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 8px 6px;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: 185px;
+      display: block;
+      user-select: none;
+    }
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+    }
+    .phase-label {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .phase-btns {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .phase-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 30px;
+    }
+    .phase-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .ex-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+      font-size: 12px;
+    }
+    .prescription {
+      font-weight: 700;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .cues {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--muted-foreground);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mistake {
+      border: 1px solid var(--border);
+      background: var(--background);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--warning);
+    }
+
+    /* Gym Log Bar */
+    .log-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .done-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      white-space: nowrap;
+      min-height: 34px;
+    }
+    .done-check input {
+      accent-color: var(--success);
+      width: 15px;
+      height: 15px;
+      margin: 0;
+    }
+    .weight-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .weight-input::placeholder { color: var(--muted-foreground); }
+
+    /* Blueprint & Calculator */
+    .hidden { display: none !important; }
+    .calc-panel { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .calc-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-head h2 { margin: 0; font-size: 17px; }
+    .calc-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted-foreground); }
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .calc-layout { grid-template-columns: 5fr 7fr; }
+    }
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+    .field.span2 { grid-column: span 2; }
+    .field span { color: var(--muted-foreground); font-weight: 600; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .calc-outputs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .calc-outputs { grid-template-columns: repeat(3, 1fr); }
+    }
+    .stat-box {
+      border: 1px solid var(--border);
+      background: var(--background);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-box.highlight { border-color: var(--primary); }
+    .stat-lbl { font-size: 12px; color: var(--muted-foreground); }
+    .stat-val { font-size: 20px; font-weight: 800; margin: 3px 0; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 12px; color: var(--muted-foreground); }
+
+    .levers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .levers-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .levers-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .lever { padding: 14px; }
+    .lever-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--primary); }
+    .lever h3 { margin: 4px 0 6px; font-size: 14px; }
+    .lever p { margin: 0; font-size: 12px; color: var(--muted-foreground); line-height: 1.55; }
+
+    .muscle-pulse { animation: pulseGlow 1.8s ease-in-out infinite; }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="card header">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Khoa học Hypertrophy Thực Chiến</div>
+        <h1>Lịch Tập Tăng Cơ Nhanh Nhất &amp; Minh Họa Từng Bài</h1>
+        <p class="subtitle">
+          Bản tương tác hoạt động mượt trên điện thoại: xem quỹ đạo <strong style="color:var(--foreground)">Đầu ↔ Điểm giãn sâu</strong>, tích hoàn thành &amp; lưu mức tạ mỗi buổi.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="themeBtn" class="btn" onclick="toggleTheme()">☀ Giao diện sáng</button>
+        <button id="globalPlayBtn" class="btn" onclick="toggleGlobalPlay()">⏸ Đang chạy động</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-wrap" role="tablist">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="upper1" onclick="switchTab('upper1')">Buổi 1: Upper 1</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lower1" onclick="switchTab('lower1')">Buổi 2: Lower 1</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="upper2" onclick="switchTab('upper2')">Buổi 3: Upper 2</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lower2" onclick="switchTab('lower2')">Buổi 4: Lower 2</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="blueprint" onclick="switchTab('blueprint')">⚡ Công thức Tăng Cơ</button>
+    </nav>
+
+    <!-- Day Summary Banner -->
+    <div id="dayBanner" class="card banner"></div>
+
+    <!-- Exercise Grid -->
+    <main id="exerciseGrid" class="grid"></main>
+
+    <!-- Blueprint & Calculator Section -->
+    <section id="blueprintSection" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card calc-panel">
+        <div class="calc-head">
+          <div>
+            <h2>Máy Tính Calo &amp; Macro Tăng Cơ Tối Ưu (Lean Bulk)</h2>
+            <p>Tính chuẩn năng lượng để tăng cơ nhanh nhất mà hạn chế tích mỡ bụng.</p>
+          </div>
+          <span class="badge">Mifflin-St Jeor</span>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-inputs">
+            <label class="field">
+              <span>Giới tính</span>
+              <select id="calcSex" onchange="updateCalc()">
+                <option value="male">Nam</option>
+                <option value="female">Nữ</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Tuổi</span>
+              <input id="calcAge" type="number" min="15" max="75" value="25" oninput="updateCalc()" />
+            </label>
+            <label class="field">
+              <span>Cân nặng (kg)</span>
+              <input id="calcWeight" type="number" min="35" max="180" value="68" oninput="updateCalc()" />
+            </label>
+            <label class="field">
+              <span>Chiều cao (cm)</span>
+              <input id="calcHeight" type="number" min="130" max="220" value="172" oninput="updateCalc()" />
+            </label>
+            <label class="field span2">
+              <span>Vận động hàng ngày + 4–5 buổi gym</span>
+              <select id="calcActivity" onchange="updateCalc()">
+                <option value="1.45">Văn phòng / Học sinh (ngồi nhiều + tập 4 buổi)</option>
+                <option value="1.55" selected>Trung bình (đi bộ 6–8k bước + tập 4–5 buổi)</option>
+                <option value="1.70">Năng động (đi lại nhiều + tập 5 buổi)</option>
+              </select>
+            </label>
+            <label class="field span2">
+              <span>Chiến lược mục tiêu</span>
+              <select id="calcGoal" onchange="updateCalc()">
+                <option value="250" selected>Lean Bulk (+250 kcal) — Tăng cơ nạc chuẩn nhất</option>
+                <option value="400">Người gầy khó lên cân (+400 kcal)</option>
+                <option value="-200">Recomp (-200 kcal) — Giảm mỡ &amp; giữ/tăng cơ</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="calc-outputs">
+            <div class="stat-box">
+              <div class="stat-lbl">Calo giữ cân (TDEE)</div>
+              <div id="outTdee" class="stat-val">—</div>
+              <div class="stat-sub">kcal / ngày</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="stat-lbl" style="color:var(--primary);font-weight:700;">Calo mục tiêu</div>
+              <div id="outTarget" class="stat-val" style="color:var(--primary);">—</div>
+              <div id="outGoalNote" class="stat-sub">Lean Bulk</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Tăng cân chuẩn</div>
+              <div id="outGainRate" class="stat-val" style="color:var(--success);">—</div>
+              <div class="stat-sub">kg / tháng</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Protein (2.0 g/kg)</div>
+              <div id="outProtein" class="stat-val">—</div>
+              <div id="outMealPro" class="stat-sub">Chia 4 bữa</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Chất béo tốt (Fat)</div>
+              <div id="outFat" class="stat-val">—</div>
+              <div class="stat-sub">Hỗ trợ Hormone</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Tinh bột (Carbs)</div>
+              <div id="outCarbs" class="stat-val">—</div>
+              <div class="stat-sub">Nhiên liệu đẩy tạ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="levers-grid">
+        <div class="card lever">
+          <div class="lever-tag">Đòn bẩy 1 — Quan trọng nhất</div>
+          <h3>Kéo giãn sâu + Gần thất bại (RIR 0–2)</h3>
+          <p>Hạ tạ chậm <strong style="color:var(--foreground)">2–3 giây</strong>, dừng 0.5–1 giây ở điểm cơ căng nhất. Dừng hiệp khi chỉ còn làm nổi <strong style="color:var(--foreground)">1–2 cái</strong> chuẩn form.</p>
+        </div>
+        <div class="card lever">
+          <div class="lever-tag">Đòn bẩy 2 — Bắt buộc</div>
+          <h3>Tăng tiến tạ (Double Progression)</h3>
+          <p>Ghi lại mức tạ ngay bên dưới mỗi thẻ bài tập. Khi tất cả các hiệp đều chạm ngưỡng rep cao nhất (vd: 12 reps), buổi sau tăng <strong style="color:var(--foreground)">2.5–5 kg</strong>.</p>
+        </div>
+        <div class="card lever">
+          <div class="lever-tag">Đòn bẩy 3 — Dinh dưỡng</div>
+          <h3>Protein chia 3–5 bữa + Dư nhẹ</h3>
+          <p>Chỉ cần dư <strong style="color:var(--foreground)">+250 kcal</strong> và nạp <strong style="color:var(--foreground)">30–40g protein/bữa</strong> cách nhau 3–5 giờ để tổng hợp cơ liên tục mà không béo bụng.</p>
+        </div>
+        <div class="card lever">
+          <div class="lever-tag">Đòn bẩy 4 — Bổ sung</div>
+          <h3>Creatine Monohydrate 5g/ngày</h3>
+          <p>Thực phẩm bổ sung hiệu quả nhất thế giới: tăng ATP, giúp kéo thêm 1–2 rep mỗi hiệp và giữ nước nội bào giúp cơ đầy đặn, hồi phục nhanh.</p>
+        </div>
+        <div class="card lever">
+          <div class="lever-tag">Đòn bẩy 5 — Hồi phục</div>
+          <h3>Ngủ 7.5–9 tiếng &amp; Đủ nước</h3>
+          <p>Cơ bắp phát triển khi ngủ. Thiếu ngủ (&lt;6h) giảm testosterone và làm chậm rõ rệt tốc độ phục hồi cơ.</p>
+        </div>
+        <div class="card lever">
+          <div class="lever-tag">Đòn bẩy 6 — Chu kỳ dài</div>
+          <h3>Deload sau 6–10 tuần</h3>
+          <p>Khi khớp nhức hoặc chững tạ kéo dài, tập nhẹ 1 tuần (giảm 50% số hiệp, nghỉ cách thất bại 4–5 rep) để cơ thể hồi phục hoàn toàn.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+const DAY_META = {
+  upper1: {
+    title: "Buổi 1: Upper 1 — Thân trên (Sức mạnh & Độ dày)",
+    subtitle: "Gợi ý Thứ 2 • ~65 phút • Khởi động 2–3 hiệp nhẹ ở bài đầu",
+    badges: ["Ngực + Lưng + Vai", "Tay trước + Tay sau", "19–20 hiệp"]
+  },
+  lower1: {
+    title: "Buổi 2: Lower 1 — Thân dưới (Squat & Chuỗi sau)",
+    subtitle: "Gợi ý Thứ 3 • ~60 phút • Nghỉ đủ 3 phút ở Hack Squat & RDL",
+    badges: ["Đùi trước + Đùi sau + Mông", "Bắp chuối + Bụng", "18 hiệp"]
+  },
+  upper2: {
+    title: "Buổi 3: Upper 2 — Thân trên (Thẩm mỹ chữ V & Giãn sâu)",
+    subtitle: "Gợi ý Thứ 5 • ~65–70 phút • Luân phiên Tay trước/Tay sau cuối buổi",
+    badges: ["Xô rộng + Ngực + Vai 3D", "Tay trước + Tay sau", "22 hiệp"]
+  },
+  lower2: {
+    title: "Buổi 4: Lower 2 — Thân dưới (Leg Press, Mông & Cô lập)",
+    subtitle: "Gợi ý Thứ 6 • ~60 phút • Chú trọng biên độ sâu & hạ chậm",
+    badges: ["Đùi trước + Mông + Đùi sau", "Bắp chuối + Bụng", "18 hiệp"]
+  },
+  blueprint: {
+    title: "Chiến Lược Tăng Cơ Nhanh Nhất Có Thể",
+    subtitle: "Cơ học + Dinh dưỡng Lean Bulk + Hồi phục tối ưu",
+    badges: ["Tốc độ tối đa", "Lean Bulk +250 kcal", "1.8–2.2g Protein/kg"]
+  }
+};
+
+const WORKOUTS = {
+  upper1: [
+    {
+      id: "incline_db_press",
+      name: "1. Incline Dumbbell Press (30°)",
+      target: "Ngực trên • Vai trước",
+      prescription: "3 × 6–10 reps • Nghỉ 2.5–3p • RIR 1–2",
+      rig: "incline_db_press",
+      phaseLabels: ["Đỉnh đẩy lên", "Đáy giãn ngực"],
+      cues: [
+        "Chỉnh ghế dốc 30° (dốc 45° sẽ ăn nhiều vào vai trước).",
+        "Khép khuỷu tay ~45° so với thân người.",
+        "Hạ chậm 2–3 giây sâu ngang ngực trên để giãn tối đa."
+      ],
+      mistake: "Tránh nhún vai lên tai hoặc nẩy tạ nhanh ở đáy."
+    },
+    {
+      id: "chest_supported_row",
+      name: "2. Chest-Supported Row / T-Bar",
+      target: "Lưng giữa • Cầu vai • Vai sau",
+      prescription: "3 × 8–12 reps • Nghỉ 2.5p • RIR 1–2",
+      rig: "chest_supported_row",
+      phaseLabels: ["Duỗi vai (giãn)", "Kéo siết bả vai"],
+      cues: [
+        "Ép chặt ngực vào đệm ghế để không ăn gian bằng lưng dưới.",
+        "Thả vai trượt mở về trước để giãn lưng hết cỡ.",
+        "Kéo bằng khuỷu tay lùi ra sau, siết nhẹ bả vai."
+      ],
+      mistake: "Tránh nhấc ngực rời đệm khi tạ nặng."
+    },
+    {
+      id: "flat_machine_press",
+      name: "3. Flat Machine Chest Press",
+      target: "Ngực giữa • Tay sau",
+      prescription: "2–3 × 8–12 reps • Nghỉ 2–2.5p • RIR 1",
+      rig: "flat_machine_press",
+      phaseLabels: ["Thu tay giãn ngực", "Đẩy thẳng về trước"],
+      cues: [
+        "Chỉnh ghế để tay cầm ngang giữa ngực.",
+        "Ưỡn nhẹ lồng ngực, ép bả vai xuống đệm suốt hiệp.",
+        "Hạ tay về sau hết biên độ an toàn để tận dụng lực căng đáy."
+      ],
+      mistake: "Tránh chồm vai ra trước khi đẩy hết tầm."
+    },
+    {
+      id: "lat_pulldown",
+      name: "4. Lat Pulldown (Rộng / Trung tính)",
+      target: "Cơ Xô (Lats) • Lưng trên",
+      prescription: "3 × 8–12 reps • Nghỉ 2p • RIR 1–2",
+      rig: "lat_pulldown",
+      phaseLabels: ["Thả cao giãn xô", "Kéo ngang ngực trên"],
+      cues: [
+        "Khóa chặt đùi dưới đệm, ngả lưng cố định 10–15°.",
+        "Kéo thanh về xương đòn/ngực trên, khuỷu tay chĩa xuống sàn.",
+        "Thả lên hết cỡ cho vai vươn cao kéo giãn toàn bộ xô."
+      ],
+      mistake: "Tránh ngả người quá 30° lấy đà."
+    },
+    {
+      id: "cable_lateral_raise",
+      name: "5. Cable Lateral Raise (Kéo cáp 1 tay)",
+      target: "Vai giữa (khung vai rộng)",
+      prescription: "3 × 12–15 reps • Nghỉ 1.5p • RIR 0–1",
+      rig: "cable_lateral_raise",
+      phaseLabels: ["Vắt ngang đùi (giãn)", "Dang ngang ~80°"],
+      cues: [
+        "Đặt ròng rọc ngang cổ tay để căng tối đa ở điểm đáy.",
+        "Đưa tay hơi chếch về trước thân 20–30°.",
+        "Hạ chậm qua trước đùi giữ lực căng liên tục."
+      ],
+      mistake: "Tránh nhún cầu vai hoặc vung lưng."
+    },
+    {
+      id: "overhead_cable_tricep",
+      name: "6. Overhead Cable Tricep Extension",
+      target: "Tay sau (nhấn Đầu dài)",
+      prescription: "3 × 10–15 reps • Nghỉ 1.5p • RIR 0–1",
+      rig: "overhead_cable_tricep",
+      phaseLabels: ["Gập sâu sau đầu (giãn)", "Duỗi thẳng tay"],
+      cues: [
+        "Đưa tay qua đầu kéo giãn hết đầu dài cơ tay sau (~2/3 tay sau).",
+        "Giữ bắp tay cố định gần tai, chỉ gập-duỗi khớp khuỷu.",
+        "Hạ sâu hết cỡ ra sau đầu rồi duỗi dứt khoát."
+      ],
+      mistake: "Tránh xòe khuỷu tay rộng hoặc đẩy hông."
+    },
+    {
+      id: "bayesian_cable_curl",
+      name: "7. Bayesian Cable Curl",
+      target: "Tay trước (Đầu dài)",
+      prescription: "3 × 10–15 reps • Nghỉ 1.5p • RIR 0–1",
+      rig: "bayesian_cable_curl",
+      phaseLabels: ["Duỗi tay ra sau (giãn)", "Gập cẳng tay lên"],
+      cues: [
+        "Quay lưng lại cáp thấp, bước tới 1 bước để tay luôn nằm SAU thân.",
+        "Giữ cố định khuỷu tay ở phía sau đó, chỉ gập cẳng tay lên.",
+        "Tối ưu kích thích đầu dài nhờ lực căng ở tư thế duỗi."
+      ],
+      mistake: "Tránh đưa khuỷu tay lao về trước khi gập."
+    }
+  ],
+  lower1: [
+    {
+      id: "hack_squat",
+      name: "1. Hack Squat (hoặc Smith/Back Squat)",
+      target: "Đùi trước (Quads) • Mông",
+      prescription: "3 × 6–10 reps • Nghỉ 3p • RIR 1–2",
+      rig: "hack_squat",
+      phaseLabels: ["Đứng thẳng chuẩn bị", "Xuống sâu hết cỡ"],
+      cues: [
+        "Đặt chân nửa dưới bàn đạp, rộng bằng vai để gập gối sâu.",
+        "Ép lưng & mông dính đệm, xuống sâu tối đa (đùi chạm bắp chân).",
+        "Đạp đều qua cả bàn chân, không khóa cứng gối ở đỉnh."
+      ],
+      mistake: "Tránh nhấc gót chân hoặc cụp lưng dưới ở đáy."
+    },
+    {
+      id: "rdl",
+      name: "2. Romanian Deadlift (RDL)",
+      target: "Đùi sau (Hamstrings) • Mông",
+      prescription: "3 × 6–10 reps • Nghỉ 3p • RIR 1–2",
+      rig: "rdl",
+      phaseLabels: ["Đứng thẳng khóa hông", "Đẩy hông ra sau (giãn)"],
+      cues: [
+        "Chùng gối ~15° và GIỮ CỐ ĐỊNH góc gối suốt hiệp.",
+        "Đẩy mông thẳng ra sau, thanh tạ lướt sát đùi/ống đồng.",
+        "Hạ tới giữa ống đồng (hết tầm lùi hông), giữ lưng thẳng."
+      ],
+      mistake: "Tránh hạ tạ sâu hơn bằng cách gù lưng dưới."
+    },
+    {
+      id: "leg_extension",
+      name: "3. Leg Extension (Đá đùi trước)",
+      target: "Đùi trước (cơ Thẳng đùi)",
+      prescription: "3 × 10–15 reps • Nghỉ 1.5–2p • RIR 0–1",
+      rig: "leg_extension",
+      phaseLabels: ["Gập sâu gối (giãn)", "Đá thẳng chân lên"],
+      cues: [
+        "Hơi ngả lưng ghế nếu được để giãn cơ thẳng đùi tốt hơn.",
+        "Nắm chặt tay cầm bên ghế để giữ mông dính chặt đệm.",
+        "Đá lên giữ 0.5s rồi hạ chậm sâu hết biên độ."
+      ],
+      mistake: "Tránh giật mông nhấc khỏi ghế."
+    },
+    {
+      id: "seated_leg_curl",
+      name: "4. Seated Leg Curl (Móc đùi sau ngồi)",
+      target: "Đùi sau (Hamstrings)",
+      prescription: "3 × 10–15 reps • Nghỉ 1.5–2p • RIR 0–1",
+      rig: "seated_leg_curl",
+      phaseLabels: ["Duỗi thẳng chân (giãn)", "Móc sâu xuống gầm"],
+      cues: [
+        "Tư thế ngồi gập hông 90° giúp tăng cơ đùi sau vượt trội hơn nằm móc.",
+        "Khóa chặt đệm trên đùi, có thể hơi ngả nhẹ ngực về trước.",
+        "Duỗi thẳng chân chậm rãi về trước cho đùi sau giãn hết."
+      ],
+      mistake: "Tránh bật lưng ngửa ra sau khi kéo."
+    },
+    {
+      id: "standing_calf_raise",
+      name: "5. Standing Calf Raise (Nhón bắp chân)",
+      target: "Bắp chuối (Gastrocnemius)",
+      prescription: "3 × 10–15 reps • Nghỉ 1.5p • RIR 0",
+      rig: "standing_calf_raise",
+      phaseLabels: ["Hạ gót sâu & Dừng 1–2s", "Nhón cao hết cỡ"],
+      cues: [
+        "Giữ gối thẳng (hoặc gần thẳng) suốt hiệp.",
+        "Hạ gót sâu dưới mép bục và DỪNG 1–2 GIÂY ở đáy.",
+        "Nhón mạnh hết tầm bằng ức bàn chân."
+      ],
+      mistake: "Tránh nhấp nhanh liên tục bằng độ nẩy gân."
+    },
+    {
+      id: "cable_crunch",
+      name: "6. Cable Crunch (Gập bụng cáp)",
+      target: "Cơ bụng 6 múi",
+      prescription: "3 × 10–15 reps • Nghỉ 1.5p • RIR 1",
+      rig: "cable_crunch",
+      phaseLabels: ["Mở ngực duỗi bụng", "Cuộn cột sống xuống"],
+      cues: [
+        "Quỳ cố định hông (không ngồi thụp mông về gót).",
+        "Cầm dây sát thái dương, cuộn tròn cột sống kéo sườn về xương chậu.",
+        "Tăng tạ dần theo tuần để múi bụng dày rõ."
+      ],
+      mistake: "Tránh gập hông đẩy mông ra sau."
+    }
+  ],
+  upper2: [
+    {
+      id: "weighted_pullup",
+      name: "1. Pull-Up (hoặc Close-Grip Pulldown)",
+      target: "Cơ Xô (Lats) • Tay trước",
+      prescription: "3 × 8–12 reps • Nghỉ 2.5p • RIR 1–2",
+      rig: "weighted_pullup",
+      phaseLabels: ["Thả giãn hết tay", "Kéo ngực chạm xà"],
+      cues: [
+        "Nắm rộng hơn vai nhẹ hoặc tay trung tính.",
+        "Hạ xuống duỗi thẳng tay hoàn toàn để xô giãn hết.",
+        "Nghĩ tới việc 'nhấn khuỷu tay xuống túi quần' khi kéo lên."
+      ],
+      mistake: "Tránh vung chân đạp đà hoặc xuống nửa đường."
+    },
+    {
+      id: "incline_smith_press",
+      name: "2. Incline Smith Machine Press",
+      target: "Ngực trên • Vai trước",
+      prescription: "3 × 8–12 reps • Nghỉ 2.5p • RIR 1–2",
+      rig: "incline_smith_press",
+      phaseLabels: ["Hạ chạm ngực trên", "Đẩy thẳng theo ray"],
+      cues: [
+        "Ray cố định giúp dồn 100% lực vào sợi cơ ngực.",
+        "Đặt ghế 30° sao cho thanh đòn chạm đúng ngực trên.",
+        "Chạm nhẹ ngực rồi đẩy dứt khoát lên."
+      ],
+      mistake: "Tránh đặt ghế quá lùi làm thanh rơi vào cổ."
+    },
+    {
+      id: "single_arm_row",
+      name: "3. Single-Arm Dumbbell / Cable Row",
+      target: "Xô dưới • Lưng",
+      prescription: "3 × 10–12 reps/bên • Nghỉ 2p • RIR 1",
+      rig: "single_arm_row",
+      phaseLabels: ["Thả vai trượt xuống", "Kéo vòng cung về hông"],
+      cues: [
+        "Chống chắc tay & gối lên ghế, lưng gần song song sàn.",
+        "Kéo theo đường vòng cung về túi quần, không kéo thẳng lên nách.",
+        "Thả xuống cho bả vai mở nhẹ kéo giãn xô."
+      ],
+      mistake: "Tránh xoay vặn cột sống để giật tạ."
+    },
+    {
+      id: "pec_deck_fly",
+      name: "4. Pec Deck Fly / Cable Fly",
+      target: "Ngực (Cô lập giãn tối đa)",
+      prescription: "3 × 12–15 reps • Nghỉ 1.5–2p • RIR 0–1",
+      rig: "pec_deck_fly",
+      phaseLabels: ["Mở rộng giãn ngực", "Ép vào trước ngực"],
+      cues: [
+        "Chỉnh ghế để tay ngang giữa ngực, khuỷu cong nhẹ cố định ~15–20°.",
+        "Mở rộng ra sau hết tầm an toàn (dừng 0.5s ở đáy).",
+        "Ép hai bắp tay hướng vào nhau như ôm thân cây."
+      ],
+      mistake: "Tránh gập-duỗi khuỷu tay biến thành bài đẩy."
+    },
+    {
+      id: "shoulder_press",
+      name: "5. Seated Shoulder Press (Máy/Tạ đơn)",
+      target: "Vai trước • Vai giữa",
+      prescription: "2 × 8–12 reps • Nghỉ 2p • RIR 1–2",
+      rig: "shoulder_press",
+      phaseLabels: ["Hạ ngang tai/vai", "Đẩy thẳng lên đỉnh"],
+      cues: [
+        "Dựng ghế 75–85° (thoải mái cho khớp vai hơn 90°).",
+        "Đưa khuỷu tay hơi chếch ra trước thân ~30°.",
+        "Chỉ cần 2 hiệp chất lượng vì vai trước đã kích thích nhiều ở các bài đẩy ngực."
+      ],
+      mistake: "Tránh ưỡn cong thắt lưng quá mức."
+    },
+    {
+      id: "db_lateral_raise",
+      name: "6. Dumbbell Lateral Raise",
+      target: "Vai giữa",
+      prescription: "3 × 12–20 reps • Nghỉ 1.5p • RIR 0",
+      rig: "db_lateral_raise",
+      phaseLabels: ["Thả tạ trước đùi", "Dang rộng vươn xa"],
+      cues: [
+        "Vươn hai quả tạ ra xa hai bên tường thay vì nhấc lên.",
+        "Tay hơi chếch ra trước mặt phẳng thân 20–30°.",
+        "Hạ chậm 2 giây, không đập tạ vào đùi lấy đà."
+      ],
+      mistake: "Tránh xoay úp ngón út quá cao gây đau vai."
+    },
+    {
+      id: "reverse_pec_deck",
+      name: "7. Reverse Pec Deck (Vai sau)",
+      target: "Vai sau (Rear Delts)",
+      prescription: "3 × 12–15 reps • Nghỉ 1.5p • RIR 0–1",
+      rig: "reverse_pec_deck",
+      phaseLabels: ["Tay duỗi phía trước", "Mở ngang kéo vai sau"],
+      cues: [
+        "Úp ngực vào đệm, tay nắm ngang hoặc thấp hơn vai nhẹ.",
+        "Đẩy mu bàn tay mở vòng cung ra sau (chếch xuống ~20–30°).",
+        "Không ép hai bả vai chạm nhau quá mạnh để tránh lưng giữa cướp lực."
+      ],
+      mistake: "Tránh ngả lưng ra sau theo mỗi nhịp kéo."
+    },
+    {
+      id: "preacher_curl_and_pushdown",
+      name: "8A. Preacher Curl (Tay trước)",
+      target: "Tay trước (Đầu ngắn)",
+      prescription: "3 × 10–12 reps • Nghỉ 1.5p • RIR 0–1",
+      rig: "preacher_curl",
+      phaseLabels: ["Duỗi xuống đệm (giãn)", "Gập tạ lên trên"],
+      cues: [
+        "Ép sát nách & bắp tay lên đệm dốc để khóa khớp vai.",
+        "Hạ chậm xuống gần hết biên độ (không giật căng đột ngột ở đáy).",
+        "Có thể luân phiên với bài Tricep Pushdown bên dưới."
+      ],
+      mistake: "Tránh nhấc mông hoặc rụt tay rời đệm."
+    },
+    {
+      id: "tricep_pushdown",
+      name: "8B. Tricep Cable Pushdown (Tay sau)",
+      target: "Tay sau (Đầu ngoài & Trong)",
+      prescription: "3 × 10–15 reps • Nghỉ 1.5p • RIR 0–1",
+      rig: "tricep_pushdown",
+      phaseLabels: ["Cẳng tay gập >90°", "Ấn thẳng khóa tay"],
+      cues: [
+        "Hơi nghiêng thân về trước, ép chặt khuỷu tay bên sườn.",
+        "Cho cẳng tay gập lên qua 90° ở đỉnh để tăng biên độ.",
+        "Ấn thẳng xuống đến khi duỗi hết tay sau."
+      ],
+      mistake: "Tránh đè cả trọng lượng người lên dây cáp."
+    }
+  ],
+  lower2: [
+    {
+      id: "leg_press",
+      name: "1. 45° Leg Press",
+      target: "Đùi trước (Quads) • Mông",
+      prescription: "3 × 8–12 reps • Nghỉ 2.5–3p • RIR 1–2",
+      rig: "leg_press",
+      phaseLabels: ["Đạp gần thẳng", "Hạ gối sâu sát ngực"],
+      cues: [
+        "Đặt chân nửa dưới bàn đạp để gập gối tối đa vào đùi trước.",
+        "Hạ sâu hết mức mà MÔNG & LƯNG DƯỚI vẫn dính chặt ghế.",
+        "Không khóa cứng khớp gối ở đỉnh."
+      ],
+      mistake: "Cấm kỵ: Hạ quá sâu làm mông bị nhấc cong lên khỏi ghế."
+    },
+    {
+      id: "lying_leg_curl",
+      name: "2. Lying Leg Curl (Móc đùi sau nằm)",
+      target: "Đùi sau (Hamstrings)",
+      prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 0–1",
+      rig: "lying_leg_curl",
+      phaseLabels: ["Duỗi thẳng chậm", "Móc gót về mông"],
+      cues: [
+        "Ép chặt xương mu (hông trước) dính xuống đệm ghế suốt hiệp.",
+        "Móc gót về sát mông, giữ đỉnh 0.5 giây.",
+        "Hạ chậm 2–3 giây hết tầm duỗi."
+      ],
+      mistake: "Tránh nhổng mông lên cao theo đà kéo."
+    },
+    {
+      id: "hip_thrust",
+      name: "3. Barbell / Machine Hip Thrust",
+      target: "Cơ Mông lớn • Đùi sau",
+      prescription: "3 × 8–12 reps • Nghỉ 2–2.5p • RIR 1–2",
+      rig: "hip_thrust",
+      phaseLabels: ["Hạ sâu hông", "Đẩy thẳng vai-hông-gối"],
+      cues: [
+        "Tựa mép dưới xương bả vai lên ghế, lót đệm ở nếp gấp hông.",
+        "Ở đỉnh: ống đồng vuông góc 90° với sàn, vai–hông–gối thẳng hàng.",
+        "Thu nhẹ cằm nhìn về phía đầu gối, không ngửa cổ."
+      ],
+      mistake: "Tránh đẩy hông quá cao làm võng thắt lưng."
+    },
+    {
+      id: "leg_extension_2",
+      name: "4. Leg Extension (Ngả nhẹ lưng)",
+      target: "Đùi trước (cơ Thẳng đùi)",
+      prescription: "3 × 12–15 reps • Nghỉ 1.5–2p • RIR 0",
+      rig: "leg_extension",
+      phaseLabels: ["Gập sâu gối (giãn)", "Đá thẳng chân lên"],
+      cues: [
+        "Bơm máu tối đa vào đùi trước ở cuối buổi.",
+        "Hiệp cuối có thể làm thêm Drop-set (giảm 25% tạ làm tiếp không nghỉ).",
+        "Kiểm soát pha hạ tạ chậm rãi."
+      ],
+      mistake: "Tránh đá giật cục bằng hông."
+    },
+    {
+      id: "standing_calf_raise_2",
+      name: "5. Standing Calf Raise (Pause 2s)",
+      target: "Bắp chuối",
+      prescription: "3 × 12–15 reps • Nghỉ 1.5p • RIR 0",
+      rig: "standing_calf_raise",
+      phaseLabels: ["Hạ gót giữ 2 giây", "Nhón lên đỉnh"],
+      cues: [
+        "Bắp chuối hồi phục rất nhanh, tập 2 lần/tuần tới thất bại là tối ưu.",
+        "Dừng đủ 2 giây ở điểm kéo giãn sâu nhất dưới đáy mỗi rep.",
+        "Giữ gối thẳng tự nhiên."
+      ],
+      mistake: "Tránh nhấp nửa biên độ phía trên."
+    },
+    {
+      id: "hanging_leg_raise",
+      name: "6. Hanging Leg Raise (Treo xà đá bụng)",
+      target: "Bụng dưới & Toàn bộ bụng",
+      prescription: "3 × 10–15 reps • Nghỉ 1.5p • RIR 0–1",
+      rig: "hanging_leg_raise",
+      phaseLabels: ["Thả thẳng chân", "Cuộn xương chậu cao"],
+      cues: [
+        "Bí quyết: phải CUỘN XƯƠNG CHẬU hướng lên ngực chứ không chỉ nhấc đùi.",
+        "Đưa gối/mũi chân vượt ngang hông để lưng dưới hơi cuộn tròn.",
+        "Có thể co gối nếu chưa giữ thẳng chân được."
+      ],
+      mistake: "Tránh đung đưa cả người và chỉ nâng chân tới 90°."
+    }
+  ]
+};
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function lerpPt(p1, p2, t) { return [lerp(p1[0], p2[0], t), lerp(p1[1], p2[1], t)]; }
+function seg(p1, p2, w, color, opacity = 1) {
+  return `<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" opacity="${opacity}" />`;
+}
+function muscleOverlay(p1, p2, offset, width, color) {
+  const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len, ny = dx / len;
+  const a = [p1[0] + dx * 0.16 + nx * offset, p1[1] + dy * 0.16 + ny * offset];
+  const b = [p1[0] + dx * 0.84 + nx * offset, p1[1] + dy * 0.84 + ny * offset];
+  return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" class="muscle-pulse" />`;
+}
+function plate(cx, cy, rx, ry, color = "var(--foreground)") {
+  return `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx}" ry="${ry}" fill="var(--card)" stroke="${color}" stroke-width="2.2" />`;
+}
+function dumbbell(cx, cy, angleDeg = 0, color = "var(--primary)") {
+  return `<g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${angleDeg})">
+    <rect x="-9" y="-2.2" width="18" height="4.4" rx="1.5" fill="var(--muted-foreground)" />
+    <rect x="-11" y="-6" width="4.5" height="12" rx="1.5" fill="${color}" />
+    <rect x="6.5" y="-6" width="4.5" height="12" rx="1.5" fill="${color}" />
+  </g>`;
+}
+function barbellEnd(cx, cy, r = 10) {
+  return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="var(--card)" stroke="var(--primary)" stroke-width="3" />
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3" fill="var(--foreground)" />`;
+}
+function arrowHint(p1, p2, ox = 0, oy = 0) {
+  const x1 = p1[0] + ox, y1 = p1[1] + oy, x2 = p2[0] + ox, y2 = p2[1] + oy;
+  const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+  return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--primary)" stroke-width="1.6" stroke-dasharray="3,3" opacity="0.75"/>
+    <g transform="translate(${x2.toFixed(1)}, ${y2.toFixed(1)}) rotate(${ang.toFixed(1)})" opacity="0.85">
+      <path d="M -5 -3.5 L 1 0 L -5 3.5" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round"/>
+    </g>`;
+}
+function drawSideBody({ hip, sh, head, knee, ankle, el, hd, toe }, op = 1) {
+  const cMain = "var(--foreground)", cMid = "var(--muted-foreground)";
+  const footPt = toe || [ankle[0] + 10, ankle[1]];
+  return `<g opacity="${op}">
+    ${seg(hip, knee, 10, cMain)}${seg(knee, ankle, 8, cMain)}${seg(ankle, footPt, 5.5, cMain)}
+    ${seg(hip, sh, 13.5, cMain)}<circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="9.5" fill="${cMain}"/>
+    ${seg(sh, el, 7.5, cMid)}${seg(el, hd, 6.5, cMid)}
+    <circle cx="${hd[0].toFixed(1)}" cy="${hd[1].toFixed(1)}" r="4" fill="var(--primary)"/>
+  </g>`;
+}
+function drawFrontBody({ cx, yOff = 0, lArm, rArm, seated = false, bendLegs = false }, op = 1) {
+  const cMain = "var(--foreground)", cMid = "var(--muted-foreground)";
+  const shL = [cx - 16, 64 + yOff], shR = [cx + 16, 64 + yOff], head = [cx, 44 + yOff];
+  const hipL = [cx - 10, 108 + yOff], hipR = [cx + 10, 108 + yOff];
+  let legs = "";
+  if (seated) {
+    legs = seg(hipL, [cx - 14, 134], 9.5, cMain) + seg([cx - 14, 134], [cx - 14, 174], 8, cMain)
+         + seg(hipR, [cx + 14, 134], 9.5, cMain) + seg([cx + 14, 134], [cx + 14, 174], 8, cMain);
+  } else if (bendLegs) {
+    legs = seg(hipL, [cx - 10, 140 + yOff], 9.5, cMain) + seg([cx - 10, 140 + yOff], [cx - 4, 160 + yOff], 8, cMain)
+         + seg(hipR, [cx + 10, 140 + yOff], 9.5, cMain) + seg([cx + 10, 140 + yOff], [cx + 4, 160 + yOff], 8, cMain);
+  } else {
+    legs = seg(hipL, [cx - 12, 140], 9.5, cMain) + seg([cx - 12, 140], [cx - 13, 174], 8, cMain)
+         + seg(hipR, [cx + 12, 140], 9.5, cMain) + seg([cx + 12, 140], [cx + 13, 174], 8, cMain);
+  }
+  const torsoPoly = `<polygon points="${shL[0]},${shL[1]-4} ${shR[0]},${shR[1]-4} ${hipR[0]},${hipR[1]+2} ${hipL[0]},${hipL[1]+2}" fill="${cMain}" stroke="${cMain}" stroke-width="6" stroke-linejoin="round"/>`;
+  return `<g opacity="${op}">${legs}${torsoPoly}<circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="9.5" fill="${cMain}"/>
+    ${seg(shL, lArm[0], 7, cMid)}${seg(lArm[0], lArm[1], 6, cMid)}
+    ${seg(shR, rArm[0], 7, cMid)}${seg(rArm[0], rArm[1], 6, cMid)}
+    <circle cx="${lArm[1][0].toFixed(1)}" cy="${lArm[1][1].toFixed(1)}" r="3.8" fill="var(--primary)"/>
+    <circle cx="${rArm[1][0].toFixed(1)}" cy="${rArm[1][1].toFixed(1)}" r="3.8" fill="var(--primary)"/></g>`;
+}
+
+const RIGS = {
+  incline_db_press: (t, ghost) => {
+    const hip = [146, 142], sh = [106, 118], head = [92, 108], knee = [176, 152], ankle = [182, 174];
+    const elA = [114, 92], hdA = [112, 64], elB = [102, 134], hdB = [120, 110];
+    const el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    const bench = `<line x1="88" y1="120" x2="146" y2="150" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+      <line x1="146" y1="150" x2="164" y2="150" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+      <line x1="104" y1="130" x2="104" y2="176" stroke="var(--border)" stroke-width="3.5"/><line x1="154" y1="150" x2="154" y2="176" stroke="var(--border)" stroke-width="3.5"/>`;
+    return { back: bench, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, 6, 7.5, "var(--error)") + dumbbell(hd[0], hd[1], 10) + arrowHint(hdA, hdB, 22)) };
+  },
+  chest_supported_row: (t, ghost) => {
+    const hip = [154, 140], sh = [194, 104], head = [208, 92], knee = [142, 160], ankle = [116, 172];
+    const elA = [218, 120], hdA = [242, 138], elB = [170, 118], hdB = [194, 130];
+    const el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    const bench = `<line x1="154" y1="146" x2="198" y2="108" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+      <line x1="176" y1="128" x2="176" y2="176" stroke="var(--border)" stroke-width="3.5"/><line x1="226" y1="90" x2="226" y2="176" stroke="var(--border)" stroke-width="3.5"/>
+      <line x1="226" y1="90" x2="${hd[0].toFixed(1)}" y2="${hd[1].toFixed(1)}" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/><circle cx="226" cy="90" r="4" fill="var(--foreground)"/>`;
+    return { back: bench, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, -6, 8, "var(--error)") + plate(hd[0], hd[1] + 10, 7, 7, "var(--primary)") + arrowHint(hdA, hdB, 0, -20)) };
+  },
+  flat_machine_press: (t, ghost) => {
+    const hip = [126, 130], sh = [122, 84], head = [122, 65], knee = [158, 134], ankle = [162, 174];
+    const elA = [104, 98], hdA = [134, 94], elB = [148, 88], hdB = [178, 88];
+    const el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    const bench = `<line x1="112" y1="80" x2="112" y2="136" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+      <line x1="112" y1="136" x2="148" y2="136" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+      <line x1="92" y1="54" x2="92" y2="176" stroke="var(--border)" stroke-width="4"/><line x1="132" y1="136" x2="132" y2="176" stroke="var(--border)" stroke-width="3.5"/>
+      <line x1="138" y1="56" x2="${hd[0].toFixed(1)}" y2="${hd[1].toFixed(1)}" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/><circle cx="138" cy="56" r="4" fill="var(--foreground)"/>`;
+    return { back: bench, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, 6, 7.5, "var(--error)") + arrowHint(hdA, hdB, 0, -18)) };
+  },
+  lat_pulldown: (t, ghost) => {
+    const hip = [152, 132], sh = lerpPt([152, 84], [144, 86], t), head = [sh[0] - 2, sh[1] - 19];
+    const knee = [182, 134], ankle = [184, 174];
+    const elA = [160, 56], hdA = [168, 30], elB = [136, 108], hdB = [162, 86];
+    const el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    const mach = `<path d="M 218 176 L 218 18 L 164 18" fill="none" stroke="var(--border)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="168" cy="20" r="5" fill="var(--muted-foreground)"/><line x1="168" y1="20" x2="${hd[0].toFixed(1)}" y2="${hd[1].toFixed(1)}" stroke="var(--primary)" stroke-width="2"/>
+      <line x1="138" y1="138" x2="176" y2="138" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="156" y1="138" x2="156" y2="176" stroke="var(--border)" stroke-width="3.5"/>
+      <rect x="172" y="118" width="14" height="8" rx="4" fill="var(--muted-foreground)"/>`;
+    const bar = ghost ? "" : `<line x1="${(hd[0]-14).toFixed(1)}" y1="${hd[1].toFixed(1)}" x2="${(hd[0]+14).toFixed(1)}" y2="${hd[1].toFixed(1)}" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>`;
+    return { back: mach, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, -6, 8, "var(--error)") + bar + arrowHint(hdA, hdB, 22, 0)) };
+  },
+  cable_lateral_raise: (t, ghost) => {
+    const hdA = [154, 114], elA = [174, 88], hdB = [234, 68], elB = [208, 66];
+    const hd = lerpPt(hdA, hdB, t), el = lerpPt(elA, elB, t);
+    const tower = `<line x1="66" y1="26" x2="66" y2="176" stroke="var(--border)" stroke-width="5" stroke-linecap="round"/><circle cx="66" cy="126" r="5" fill="var(--muted-foreground)"/><line x1="66" y1="126" x2="${hd[0].toFixed(1)}" y2="${hd[1].toFixed(1)}" stroke="var(--primary)" stroke-width="2" stroke-dasharray="3,2"/>`;
+    return { back: tower, body: drawFrontBody({ cx: 165, rArm: [el, hd], lArm: [[138, 86], [140, 108]] }, ghost ? 0.16 : 1) + (ghost ? "" : `<circle cx="182" cy="64" r="7.5" fill="var(--error)" class="muscle-pulse"/>` + arrowHint(hdA, hdB, 0, -14)) };
+  },
+  overhead_cable_tricep: (t, ghost) => {
+    const hip = [154, 108], sh = [160, 62], head = [166, 44], knee = [168, 142], ankle = [174, 174];
+    const elA = [170, 38], hdA = [142, 54], elB = [172, 40], hdB = [196, 22];
+    const el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    const tower = `<line x1="74" y1="24" x2="74" y2="176" stroke="var(--border)" stroke-width="5" stroke-linecap="round"/><circle cx="74" cy="108" r="5" fill="var(--muted-foreground)"/><line x1="74" y1="108" x2="${hd[0].toFixed(1)}" y2="${hd[1].toFixed(1)}" stroke="var(--primary)" stroke-width="2"/>`;
+    const extraLeg = ghost ? "" : seg(hip, [144, 142], 9, "var(--muted-foreground)", 0.5) + seg([144, 142], [134, 174], 7.5, "var(--muted-foreground)", 0.5);
+    return { back: tower, body: extraLeg + drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(sh, el, -4.5, 6.5, "var(--error)") + arrowHint(hdA, hdB, 0, -14)) };
+  },
+  bayesian_cable_curl: (t, ghost) => {
+    const hip = [164, 108], sh = [168, 62], head = [170, 44], knee = [176, 142], ankle = [182, 174];
+    const elA = [152, 86], hdA = [132, 110], elB = [154, 86], hdB = [178, 72];
+    const el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    const tower = `<line x1="68" y1="24" x2="68" y2="176" stroke="var(--border)" stroke-width="5" stroke-linecap="round"/><circle cx="68" cy="144" r="5" fill="var(--muted-foreground)"/><line x1="68" y1="144" x2="${hd[0].toFixed(1)}" y2="${hd[1].toFixed(1)}" stroke="var(--primary)" stroke-width="2"/>`;
+    const extraLeg = ghost ? "" : seg(hip, [152, 142], 9, "var(--muted-foreground)", 0.5) + seg([152, 142], [144, 174], 7.5, "var(--muted-foreground)", 0.5);
+    return { back: tower, body: extraLeg + drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(sh, el, -4.5, 6.5, "var(--error)") + arrowHint(hdA, hdB, 0, -14)) };
+  },
+  hack_squat: (t, ghost) => {
+    const ankle = [218, 156], kneeA = [190, 128], hipA = [162, 100], shA = [128, 66], hdA = [146, 72];
+    const kneeB = [222, 117], hipB = [194, 138], shB = [160, 104], hdB = [178, 110];
+    const knee = lerpPt(kneeA, kneeB, t), hip = lerpPt(hipA, hipB, t), sh = lerpPt(shA, shB, t), head = [sh[0] - 12, sh[1] - 14];
+    const el = [sh[0] + 6, sh[1] + 18], hd = lerpPt(hdA, hdB, t);
+    const mach = `<line x1="100" y1="50" x2="218" y2="168" stroke="var(--border)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="204" y1="170" x2="234" y2="140" stroke="var(--muted-foreground)" stroke-width="6" stroke-linecap="round"/>
+      <line x1="${(sh[0]-6).toFixed(1)}" y1="${(sh[1]-4).toFixed(1)}" x2="${(hip[0]-6).toFixed(1)}" y2="${(hip[1]-4).toFixed(1)}" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+      <rect x="${(sh[0]-2).toFixed(1)}" y="${(sh[1]-12).toFixed(1)}" width="14" height="9" rx="3" fill="var(--primary)"/>`;
+    return { back: mach, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, knee, -5, 8, "var(--error)") + arrowHint(hipA, hipB, -18, 18)) };
+  },
+  rdl: (t, ghost) => {
+    const ankle = [154, 174], knee = [159, 142];
+    const hipA = [156, 106], shA = [158, 60], headA = [160, 42], elA = [162, 86], hdA = [166, 108];
+    const hipB = [132, 108], shB = [178, 86], headB = [194, 78], elB = [176, 112], hdB = [172, 142];
+    const hip = lerpPt(hipA, hipB, t), sh = lerpPt(shA, shB, t), head = lerpPt(headA, headB, t), el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    return { back: "", body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, knee, 6, 8, "var(--error)") + barbellEnd(hd[0], hd[1], 11) + arrowHint(hipA, hipB, 0, -14)) };
+  },
+  leg_extension: (t, ghost) => {
+    const hip = [124, 128], sh = [106, 86], head = [100, 67], knee = [162, 132], el = [122, 114], hd = [138, 134];
+    const ankleA = [150, 168], ankleB = [202, 132], ankle = lerpPt(ankleA, ankleB, t);
+    const mach = `<line x1="96" y1="84" x2="114" y2="134" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="114" y1="134" x2="162" y2="134" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+      <line x1="128" y1="134" x2="128" y2="176" stroke="var(--border)" stroke-width="4"/><line x1="162" y1="132" x2="${ankle[0].toFixed(1)}" y2="${ankle[1].toFixed(1)}" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="162" cy="132" r="4.5" fill="var(--foreground)"/><circle cx="${ankle[0].toFixed(1)}" cy="${ankle[1].toFixed(1)}" r="5" fill="var(--primary)"/>`;
+    return { back: mach, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, knee, -5, 8, "var(--error)") + arrowHint(ankleA, ankleB, 14, 10)) };
+  },
+  seated_leg_curl: (t, ghost) => {
+    const hip = [124, 120], sh = [118, 76], head = [118, 57], knee = [164, 126], el = [134, 96], hd = [148, 106];
+    const ankleA = [204, 122], ankleB = [148, 166], ankle = lerpPt(ankleA, ankleB, t);
+    const mach = `<line x1="112" y1="74" x2="114" y2="126" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="114" y1="126" x2="164" y2="126" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+      <line x1="128" y1="126" x2="128" y2="176" stroke="var(--border)" stroke-width="4"/><rect x="140" y="110" width="18" height="8" rx="4" fill="var(--primary)"/>
+      <line x1="164" y1="126" x2="${ankle[0].toFixed(1)}" y2="${ankle[1].toFixed(1)}" stroke="var(--primary)" stroke-width="3.5"/><circle cx="164" cy="126" r="4.5" fill="var(--foreground)"/><circle cx="${ankle[0].toFixed(1)}" cy="${ankle[1].toFixed(1)}" r="5" fill="var(--primary)"/>`;
+    return { back: mach, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, knee, 5, 7.5, "var(--error)") + arrowHint(ankleA, ankleB, 16, 12)) };
+  },
+  standing_calf_raise: (t, ghost) => {
+    const ankleA = [152, 166], ankleB = [154, 142], dy = lerp(0, -18, t);
+    const hip = [154, 102 + dy], sh = [156, 56 + dy], head = [158, 38 + dy], knee = [158, 130 + dy], ankle = lerpPt(ankleA, ankleB, t), el = [150, 74 + dy], hd = [164, 54 + dy];
+    const mach = `<rect x="148" y="156" width="24" height="20" rx="2" fill="var(--muted-foreground)" opacity="0.5"/><line x1="122" y1="30" x2="122" y2="176" stroke="var(--border)" stroke-width="4"/>
+      <rect x="148" y="${(sh[1]-10).toFixed(1)}" width="16" height="9" rx="3" fill="var(--primary)"/><line x1="122" y1="${(sh[1]-6).toFixed(1)}" x2="${(sh[0]).toFixed(1)}" y2="${(sh[1]-6).toFixed(1)}" stroke="var(--border)" stroke-width="4"/>`;
+    return { back: mach, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd, toe: [168, 156] }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(knee, ankle, 5, 7.5, "var(--error)") + arrowHint(ankleA, ankleB, -18, 0)) };
+  },
+  cable_crunch: (t, ghost) => {
+    const hip = [184, 128], knee = [162, 170], ankle = [202, 172];
+    const shA = [164, 86], headA = [154, 70], elA = [148, 92], hdA = [144, 74], shB = [144, 116], headB = [134, 126], elB = [150, 144], hdB = [138, 120];
+    const sh = lerpPt(shA, shB, t), head = lerpPt(headA, headB, t), el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    const tower = `<line x1="74" y1="22" x2="74" y2="176" stroke="var(--border)" stroke-width="5"/><circle cx="74" cy="28" r="5" fill="var(--muted-foreground)"/><line x1="74" y1="28" x2="${hd[0].toFixed(1)}" y2="${hd[1].toFixed(1)}" stroke="var(--primary)" stroke-width="2"/>`;
+    return { back: tower, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, -6, 7.5, "var(--error)") + arrowHint(shA, shB, -16, -12)) };
+  },
+  weighted_pullup: (t, ghost) => {
+    const dy = lerp(0, -38, t), hdL = [132, 26], hdR = [188, 26], elL = lerpPt([136, 54], [128, 62], t), elR = lerpPt([184, 54], [192, 62], t);
+    const rig = `<line x1="108" y1="26" x2="212" y2="26" stroke="var(--foreground)" stroke-width="5" stroke-linecap="round"/><line x1="108" y1="26" x2="108" y2="176" stroke="var(--border)" stroke-width="4"/><line x1="212" y1="26" x2="212" y2="176" stroke="var(--border)" stroke-width="4"/>`;
+    const m = ghost ? "" : `<path d="M 142 ${80+dy} L 152 ${112+dy} M 178 ${80+dy} L 168 ${112+dy}" stroke="var(--error)" stroke-width="7" stroke-linecap="round" class="muscle-pulse"/>`;
+    return { back: rig, body: drawFrontBody({ cx: 160, yOff: dy, lArm: [elL, hdL], rArm: [elR, hdR], bendLegs: true }, ghost ? 0.16 : 1) + m + (ghost ? "" : arrowHint([160, 62], [160, 24], -44, 0)) };
+  },
+  incline_smith_press: (t, ghost) => {
+    const hip = [150, 142], sh = [110, 118], head = [96, 108], knee = [180, 152], ankle = [184, 174];
+    const elA = [102, 132], hdA = [122, 110], elB = [116, 88], hdB = [122, 62];
+    const el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    const smith = `<line x1="122" y1="24" x2="122" y2="176" stroke="var(--border)" stroke-width="4"/><line x1="88" y1="120" x2="148" y2="150" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+      <line x1="148" y1="150" x2="166" y2="150" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="104" y1="130" x2="104" y2="176" stroke="var(--border)" stroke-width="3.5"/>`;
+    return { back: smith, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, 6, 7.5, "var(--error)") + barbellEnd(hd[0], hd[1], 10) + arrowHint(hdA, hdB, 20, 0)) };
+  },
+  single_arm_row: (t, ghost) => {
+    const hip = [130, 98], sh = [184, 94], head = [202, 90], knee = [146, 144], ankle = [154, 174];
+    const elA = [184, 122], hdA = [182, 148], elB = [152, 82], hdB = [156, 112], el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    const bench = `<line x1="108" y1="132" x2="196" y2="132" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="118" y1="132" x2="118" y2="176" stroke="var(--border)" stroke-width="3.5"/><line x1="186" y1="132" x2="186" y2="176" stroke="var(--border)" stroke-width="3.5"/>`;
+    const sup = ghost ? "" : seg(hip, [132, 128], 8.5, "var(--muted-foreground)", 0.55) + seg([132, 128], [108, 130], 7, "var(--muted-foreground)", 0.55) + seg(sh, [186, 130], 6.5, "var(--muted-foreground)", 0.55);
+    return { back: bench, body: sup + drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, -5, 8, "var(--error)") + dumbbell(hd[0], hd[1], 0) + arrowHint(hdA, hdB, 18, 0)) };
+  },
+  pec_deck_fly: (t, ghost) => {
+    const elL = lerpPt([104, 84], [142, 86], t), hdL = lerpPt([94, 78], [153, 82], t), elR = lerpPt([216, 84], [178, 86], t), hdR = lerpPt([226, 78], [167, 82], t);
+    const mach = `<rect x="148" y="64" width="24" height="64" rx="6" fill="var(--muted-foreground)" opacity="0.45"/><line x1="140" y1="134" x2="180" y2="134" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="160" y1="134" x2="160" y2="176" stroke="var(--border)" stroke-width="4"/>
+      <line x1="138" y1="42" x2="${hdL[0].toFixed(1)}" y2="${hdL[1].toFixed(1)}" stroke="var(--primary)" stroke-width="2.5"/><line x1="182" y1="42" x2="${hdR[0].toFixed(1)}" y2="${hdR[1].toFixed(1)}" stroke="var(--primary)" stroke-width="2.5"/>`;
+    return { back: mach, body: drawFrontBody({ cx: 160, seated: true, lArm: [elL, hdL], rArm: [elR, hdR] }, ghost ? 0.16 : 1) + (ghost ? "" : `<rect x="145" y="75" width="30" height="12" rx="5" fill="var(--error)" class="muscle-pulse"/>` + arrowHint([94, 78], [150, 78], 0, -16)) };
+  },
+  shoulder_press: (t, ghost) => {
+    const elL = lerpPt([114, 94], [134, 52], t), hdL = lerpPt([116, 66], [142, 26], t), elR = lerpPt([206, 94], [186, 52], t), hdR = lerpPt([204, 66], [178, 26], t);
+    const bench = `<rect x="148" y="62" width="24" height="66" rx="6" fill="var(--muted-foreground)" opacity="0.45"/><line x1="140" y1="134" x2="180" y2="134" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="160" y1="134" x2="160" y2="176" stroke="var(--border)" stroke-width="4"/>`;
+    return { back: bench, body: drawFrontBody({ cx: 160, seated: true, lArm: [elL, hdL], rArm: [elR, hdR] }, ghost ? 0.16 : 1) + (ghost ? "" : `<circle cx="141" cy="76" r="7" fill="var(--error)" class="muscle-pulse"/><circle cx="179" cy="76" r="7" fill="var(--error)" class="muscle-pulse"/>` + dumbbell(hdL[0], hdL[1], 0) + dumbbell(hdR[0], hdR[1], 0) + arrowHint([204, 66], [178, 26], 20, 0)) };
+  },
+  db_lateral_raise: (t, ghost) => {
+    const elL = lerpPt([136, 88], [114, 66], t), hdL = lerpPt([138, 114], [88, 68], t), elR = lerpPt([184, 88], [206, 66], t), hdR = lerpPt([182, 114], [232, 68], t);
+    return { back: "", body: drawFrontBody({ cx: 160, lArm: [elL, hdL], rArm: [elR, hdR] }, ghost ? 0.16 : 1) + (ghost ? "" : `<circle cx="142" cy="63" r="7" fill="var(--error)" class="muscle-pulse"/><circle cx="178" cy="63" r="7" fill="var(--error)" class="muscle-pulse"/>` + dumbbell(hdL[0], hdL[1], 80) + dumbbell(hdR[0], hdR[1], 100) + arrowHint([182, 114], [232, 68], 10, 12)) };
+  },
+  reverse_pec_deck: (t, ghost) => {
+    const hip = [166, 128], sh = [152, 82], head = [148, 64], knee = [146, 134], ankle = [150, 174];
+    const elA = [124, 84], hdA = [98, 84], elB = [174, 88], hdB = [194, 92], el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
+    const mach = `<line x1="138" y1="74" x2="138" y2="132" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="138" y1="132" x2="176" y2="132" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="156" y1="132" x2="156" y2="176" stroke="var(--border)" stroke-width="4"/><line x1="126" y1="54" x2="${hd[0].toFixed(1)}" y2="${hd[1].toFixed(1)}" stroke="var(--primary)" stroke-width="2.5"/>`;
+    return { back: mach, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : `<circle cx="158" cy="82" r="7" fill="var(--error)" class="muscle-pulse"/>` + arrowHint(hdA, hdB, 0, -18)) };
+  },
+  preacher_curl: (t, ghost) => {
+    const hip = [128, 130], sh = [144, 84], head = [148, 66], knee = [154, 136], ankle = [154, 174], el = [172, 114];
+    const hdA = [194, 138], hdB = [164, 86], hd = lerpPt(hdA, hdB, t);
+    const bench = `<line x1="112" y1="136" x2="144" y2="136" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="128" y1="136" x2="128" y2="176" stroke="var(--border)" stroke-width="3.5"/><line x1="154" y1="88" x2="180" y2="120" stroke="var(--muted-foreground)" stroke-width="8" stroke-linecap="round"/><line x1="168" y1="106" x2="168" y2="176" stroke="var(--border)" stroke-width="3.5"/>`;
+    return { back: bench, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(sh, el, -4.5, 6.5, "var(--error)") + barbellEnd(hd[0], hd[1], 9) + arrowHint(hdA, hdB, 14, -4)) };
+  },
+  tricep_pushdown: (t, ghost) => {
+    const hip = [146, 108], sh = [156, 64], head = [164, 46], knee = [154, 142], ankle = [158, 174], el = [152, 92];
+    const hdA = [176, 72], hdB = [164, 120], hd = lerpPt(hdA, hdB, t);
+    const tower = `<line x1="222" y1="22" x2="222" y2="176" stroke="var(--border)" stroke-width="5"/><circle cx="222" cy="26" r="5" fill="var(--muted-foreground)"/><line x1="222" y1="26" x2="${hd[0].toFixed(1)}" y2="${hd[1].toFixed(1)}" stroke="var(--primary)" stroke-width="2"/>`;
+    return { back: tower, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(sh, el, 4.5, 6.5, "var(--error)") + arrowHint(hdA, hdB, 18, 0)) };
+  },
+  leg_press: (t, ghost) => {
+    const hip = [132, 138], sh = [104, 104], head = [92, 88], el = [118, 124], hd = [134, 140];
+    const kneeA = [174, 112], ankleA = [212, 80], kneeB = [154, 102], ankleB = [180, 108];
+    const knee = lerpPt(kneeA, kneeB, t), ankle = lerpPt(ankleA, ankleB, t);
+    const mach = `<line x1="96" y1="104" x2="132" y2="144" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="132" y1="144" x2="150" y2="142" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="134" y1="144" x2="236" y2="54" stroke="var(--border)" stroke-width="4"/><line x1="112" y1="122" x2="112" y2="176" stroke="var(--border)" stroke-width="4"/><line x1="${(ankle[0]-10).toFixed(1)}" y1="${(ankle[1]-14).toFixed(1)}" x2="${(ankle[0]+14).toFixed(1)}" y2="${(ankle[1]+10).toFixed(1)}" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/>`;
+    return { back: mach, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, knee, -5, 8, "var(--error)") + arrowHint(ankleA, ankleB, -12, -12)) };
+  },
+  lying_leg_curl: (t, ghost) => {
+    const head = [92, 110], sh = [112, 122], hip = [156, 130], knee = [194, 140], el = [106, 136], hd = [100, 150];
+    const ankleA = [234, 144], ankleB = [178, 102], ankle = lerpPt(ankleA, ankleB, t);
+    const mach = `<line x1="102" y1="128" x2="152" y2="134" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="152" y1="134" x2="196" y2="144" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/><line x1="126" y1="132" x2="126" y2="176" stroke="var(--border)" stroke-width="4"/><line x1="186" y1="144" x2="186" y2="176" stroke="var(--border)" stroke-width="4"/><line x1="194" y1="140" x2="${ankle[0].toFixed(1)}" y2="${ankle[1].toFixed(1)}" stroke="var(--primary)" stroke-width="3.5"/><circle cx="${ankle[0].toFixed(1)}" cy="${ankle[1].toFixed(1)}" r="5" fill="var(--primary)"/>`;
+    return { back: mach, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, knee, -5, 7.5, "var(--error)") + arrowHint(ankleA, ankleB, 14, -10)) };
+  },
+  hip_thrust: (t, ghost) => {
+    const ankle = [202, 174];
+    const shA = [136, 124], headA = [124, 108], hipA = [158, 158], kneeA = [194, 142], hdA = [160, 154];
+    const shB = [134, 122], headB = [122, 106], hipB = [168, 124], kneeB = [202, 128], hdB = [168, 118];
+    const sh = lerpPt(shA, shB, t), head = lerpPt(headA, headB, t), hip = lerpPt(hipA, hipB, t), knee = lerpPt(kneeA, kneeB, t), hd = lerpPt(hdA, hdB, t), el = [sh[0] + 10, sh[1] + 18];
+    const bench = `<rect x="96" y="124" width="38" height="52" rx="4" fill="var(--muted-foreground)" opacity="0.45"/>`;
+    return { back: bench, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : `<circle cx="${hip[0].toFixed(1)}" cy="${(hip[1]+3).toFixed(1)}" r="8" fill="var(--error)" class="muscle-pulse"/>` + barbellEnd(hd[0], hd[1], 11) + arrowHint(hipA, hipB, -18, 0)) };
+  },
+  hanging_leg_raise: (t, ghost) => {
+    const hd = [156, 26], el = [156, 52], sh = [156, 78], head = [160, 60];
+    const hipA = [154, 124], kneeA = [154, 150], ankleA = [154, 172], hipB = [158, 122], kneeB = [194, 106], ankleB = [226, 94];
+    const hip = lerpPt(hipA, hipB, t), knee = lerpPt(kneeA, kneeB, t), ankle = lerpPt(ankleA, ankleB, t);
+    const rig = `<line x1="126" y1="26" x2="186" y2="26" stroke="var(--foreground)" stroke-width="5" stroke-linecap="round"/><line x1="126" y1="26" x2="126" y2="176" stroke="var(--border)" stroke-width="4"/>`;
+    return { back: rig, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, 6, 7.5, "var(--error)") + arrowHint(ankleA, ankleB, 14, 14)) };
+  }
+};
+
+function renderExerciseSVG(rigKey, t, ghostPhase = 1) {
+  const fn = RIGS[rigKey];
+  if (!fn) return "";
+  const ghost = fn(ghostPhase, true);
+  const active = fn(t, false);
+  return `<svg viewBox="0 0 320 190"><line x1="16" y1="176" x2="304" y2="176" stroke="var(--border)" stroke-width="2" />${active.back}${ghost.body}${active.body}</svg>`;
+}
+
+// Local storage helper (safe on file:// private browsing)
+function loadLogs() {
+  try { return JSON.parse(localStorage.getItem("gym_tracker_v1") || "{}"); }
+  catch { return {}; }
+}
+function saveLogs(logs) {
+  try { localStorage.setItem("gym_tracker_v1", JSON.stringify(logs)); } catch {}
+}
+
+let logs = loadLogs();
+let activeTab = "upper1";
+let globalPlaying = true;
+const cardModes = {};
+const lastCardKeys = {};
+
+function toggleDone(id, checked) {
+  logs[id] = { ...(logs[id] || {}), done: checked };
+  saveLogs(logs);
+  const card = document.getElementById(`card-${id}`);
+  if (card) card.classList.toggle("is-done", checked);
+}
+
+function saveWeight(id, val) {
+  logs[id] = { ...(logs[id] || {}), note: val };
+  saveLogs(logs);
+}
+
+function resetDayChecks() {
+  (WORKOUTS[activeTab] || []).forEach(ex => {
+    if (logs[ex.id]) logs[ex.id].done = false;
+  });
+  saveLogs(logs);
+  switchTab(activeTab);
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  document.getElementById("themeBtn").textContent = next === "dark" ? "☀ Giao diện sáng" : "🌙 Giao diện tối";
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  Object.keys(lastCardKeys).forEach(k => delete lastCardKeys[k]);
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.setAttribute("aria-selected", btn.dataset.tab === tab ? "true" : "false");
+  });
+
+  const meta = DAY_META[tab];
+  const resetBtnHtml = tab !== "blueprint"
+    ? `<button class="btn" style="min-height:30px;padding:4px 10px;" onclick="resetDayChecks()">↺ Xóa tick buổi này</button>`
+    : "";
+
+  document.getElementById("dayBanner").innerHTML = `
+    <div>
+      <h2>${meta.title}</h2>
+      <p>${meta.subtitle}</p>
+    </div>
+    <div class="badges">
+      ${meta.badges.map(b => `<span class="badge">${b}</span>`).join("")}
+      ${resetBtnHtml}
+    </div>
+  `;
+
+  const grid = document.getElementById("exerciseGrid");
+  const bp = document.getElementById("blueprintSection");
+  if (tab === "blueprint") {
+    grid.classList.add("hidden");
+    bp.classList.remove("hidden");
+    updateCalc();
+    return;
+  }
+
+  bp.classList.add("hidden");
+  grid.classList.remove("hidden");
+
+  const list = WORKOUTS[tab] || [];
+  grid.innerHTML = list.map(ex => {
+    if (!cardModes[ex.id]) cardModes[ex.id] = "auto";
+    const st = logs[ex.id] || {};
+    const done = Boolean(st.done);
+    const note = (st.note || "").replace(/"/g, "&quot;");
+    return `
+      <article id="card-${ex.id}" class="card ex-card ${done ? "is-done" : ""}">
+        <div class="ex-head">
+          <div>
+            <h3 class="ex-title">${ex.name}</h3>
+            <div class="ex-target">${ex.target}</div>
+          </div>
+          <span class="ex-legend">Cơ đỏ: đích</span>
+        </div>
+
+        <div class="svg-stage">
+          <div id="svg-${ex.id}" class="svg-box">${renderExerciseSVG(ex.rig, 0.5, 1)}</div>
+          <div class="stage-controls">
+            <span id="phaseLabel-${ex.id}" class="phase-label">Minh họa quỹ đạo</span>
+            <div class="phase-btns">
+              <button onclick="setCardMode('${ex.id}','start')" id="btn-${ex.id}-start" class="phase-btn" aria-pressed="${cardModes[ex.id] === 'start'}">Đầu</button>
+              <button onclick="setCardMode('${ex.id}','stretch')" id="btn-${ex.id}-stretch" class="phase-btn" aria-pressed="${cardModes[ex.id] === 'stretch'}">Giãn</button>
+              <button onclick="setCardMode('${ex.id}','auto')" id="btn-${ex.id}-auto" class="phase-btn" aria-pressed="${cardModes[ex.id] === 'auto'}">Động</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ex-body">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="prescription">${ex.prescription}</div>
+            <ul class="cues">${ex.cues.map(c => `<li>${c}</li>`).join("")}</ul>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="mistake"><strong>Tránh lỗi:</strong> ${ex.mistake}</div>
+            <div class="log-bar">
+              <label class="done-check">
+                <input type="checkbox" ${done ? "checked" : ""} onchange="toggleDone('${ex.id}', this.checked)" />
+                Xong
+              </label>
+              <input class="weight-input" type="text" value="${note}" placeholder="Ghi tạ / rep (vd: 20kg × 10)" oninput="saveWeight('${ex.id}', this.value)" />
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function setCardMode(id, mode) {
+  cardModes[id] = mode;
+  ["start", "stretch", "auto"].forEach(m => {
+    const b = document.getElementById(`btn-${id}-${m}`);
+    if (b) b.setAttribute("aria-pressed", m === mode ? "true" : "false");
+  });
+  updateFrame(performance.now());
+}
+
+function toggleGlobalPlay() {
+  globalPlaying = !globalPlaying;
+  document.getElementById("globalPlayBtn").textContent = globalPlaying
+    ? "⏸ Đang chạy động"
+    : "▶ Chạy minh họa";
+}
+
+function updateFrame(now) {
+  if (activeTab !== "blueprint") {
+    const list = WORKOUTS[activeTab] || [];
+    const cycle = (now % 3400) / 3400;
+    let autoT = 0;
+    if (cycle < 0.50) autoT = 0.5 - 0.5 * Math.cos(Math.PI * (cycle / 0.50));
+    else if (cycle < 0.65) autoT = 1;
+    else autoT = 0.5 + 0.5 * Math.cos(Math.PI * ((cycle - 0.65) / 0.35));
+
+    list.forEach(ex => {
+      const mode = cardModes[ex.id] || "auto";
+      let t = autoT, ghostPhase = 1;
+      if (mode === "start") { t = 0; ghostPhase = 1; }
+      else if (mode === "stretch") { t = 1; ghostPhase = 0; }
+      else if (!globalPlaying) { t = 1; ghostPhase = 0; }
+
+      const renderKey = `${t.toFixed(3)}_${ghostPhase}`;
+      if (lastCardKeys[ex.id] === renderKey) return;
+      lastCardKeys[ex.id] = renderKey;
+
+      const box = document.getElementById(`svg-${ex.id}`);
+      if (box) box.innerHTML = renderExerciseSVG(ex.rig, t, ghostPhase);
+
+      const lbl = document.getElementById(`phaseLabel-${ex.id}`);
+      if (lbl) lbl.textContent = t > 0.6 ? `● ${ex.phaseLabels[1]}` : `○ ${ex.phaseLabels[0]}`;
+    });
+  }
+  requestAnimationFrame(updateFrame);
+}
+
+function updateCalc() {
+  const sex = document.getElementById("calcSex").value;
+  const age = Math.max(15, Number(document.getElementById("calcAge").value) || 25);
+  const weight = Math.max(35, Number(document.getElementById("calcWeight").value) || 68);
+  const height = Math.max(130, Number(document.getElementById("calcHeight").value) || 172);
+  const act = Number(document.getElementById("calcActivity").value) || 1.55;
+  const delta = Number(document.getElementById("calcGoal").value) || 250;
+
+  const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === "male" ? 5 : -161);
+  const tdee = Math.round(bmr * act);
+  const target = Math.round(tdee + delta);
+  const pro = Math.round(weight * 2.0);
+  const fat = Math.round(weight * 0.8);
+  const carbs = Math.max(80, Math.round((target - pro * 4 - fat * 9) / 4));
+  const monthlyGain = delta > 0 ? ((delta * 30) / 7700).toFixed(1) : "0 – 0.3";
+
+  document.getElementById("outTdee").textContent = tdee.toLocaleString("vi-VN");
+  document.getElementById("outTarget").textContent = target.toLocaleString("vi-VN");
+  document.getElementById("outGoalNote").textContent = delta > 0 ? `+${delta} kcal/ngày` : `${delta} kcal/ngày`;
+  document.getElementById("outGainRate").textContent = delta > 0 ? `+${monthlyGain}` : monthlyGain;
+  document.getElementById("outProtein").textContent = `${pro} g`;
+  document.getElementById("outMealPro").textContent = `~${Math.round(pro / 4)} g / bữa (4 bữa)`;
+  document.getElementById("outFat").textContent = `${fat} g`;
+  document.getElementById("outCarbs").textContent = `${carbs} g`;
+}
+
+switchTab("upper1");
+requestAnimationFrame(updateFrame);
+</script>
+</body>
+</html>
