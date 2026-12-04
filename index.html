@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0b1120" />
-  <title>Lịch Tập Tăng Cơ Dây Kháng Lực &amp; Minh Họa</title>
+  <title>Lịch Tập Dây Kháng Lực — Ưu Tiên Chân &amp; Tay</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233b82f6'/><path d='M16 24v16M22 18v28M22 32h20M42 18v28M48 24v16' stroke='white' stroke-width='5' stroke-linecap='round'/></svg>" />
   <style>
     :root {
@@ -25,6 +25,8 @@
       --warning: #fbbf24;
       --success: #22c55e;
       --band: #38bdf8;
+      --prio-leg: #f97316;
+      --prio-arm: #a855f7;
       --shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
 
@@ -44,6 +46,8 @@
       --warning: #b45309;
       --success: #16a34a;
       --band: #0284c7;
+      --prio-leg: #ea580c;
+      --prio-arm: #7e22ce;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
@@ -93,13 +97,13 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--primary);
+      color: var(--prio-leg);
     }
     .eyebrow-dot {
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: var(--primary);
+      background: var(--prio-leg);
     }
     h1 {
       margin: 4px 0 4px;
@@ -111,7 +115,7 @@
       margin: 0;
       font-size: 13px;
       color: var(--muted-foreground);
-      max-width: 740px;
+      max-width: 760px;
     }
     .header-actions {
       display: flex;
@@ -137,6 +141,45 @@
       transition: opacity 0.15s ease;
     }
     .btn:active { opacity: 0.78; }
+
+    /* Weekly strip */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(84px, 1fr));
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .day-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .day-chip.rest {
+      opacity: 0.65;
+      cursor: default;
+      background: var(--background);
+    }
+    .day-chip[aria-current="true"] {
+      border-color: var(--primary);
+      background: var(--accent);
+    }
+    .day-chip strong { font-size: 12px; }
+    .day-chip small { font-size: 11px; color: var(--muted-foreground); line-height: 1.2; }
+    .tag-leg { color: var(--prio-leg) !important; font-weight: 700; }
+    .tag-arm { color: var(--prio-arm) !important; font-weight: 700; }
 
     /* Tabs */
     .tabs-wrap {
@@ -176,22 +219,9 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .banner h2 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .banner p {
-      margin: 3px 0 0;
-      font-size: 12px;
-      color: var(--muted-foreground);
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .banner h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    .banner p { margin: 3px 0 0; font-size: 12px; color: var(--muted-foreground); }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .badge {
       font-size: 12px;
       padding: 4px 10px;
@@ -220,9 +250,7 @@
       flex-direction: column;
       transition: border-color 0.2s ease;
     }
-    .ex-card.is-done {
-      border-color: var(--success);
-    }
+    .ex-card.is-done { border-color: var(--success); }
     .ex-head {
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
@@ -231,27 +259,21 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .ex-title {
-      margin: 0;
-      font-size: 14px;
+    .ex-title { margin: 0; font-size: 14px; font-weight: 700; }
+    .ex-target { font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 2px; }
+    .prio-pill {
+      font-size: 11px;
       font-weight: 700;
-    }
-    .ex-target {
-      font-size: 12px;
-      color: var(--primary);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-    .ex-legend {
-      font-size: 12px;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--background);
-      color: var(--muted-foreground);
       white-space: nowrap;
       flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--background);
     }
+    .prio-pill.leg { color: var(--prio-leg); border-color: var(--prio-leg); }
+    .prio-pill.arm { color: var(--prio-arm); border-color: var(--prio-arm); }
+    .prio-pill.std { color: var(--muted-foreground); }
 
     .svg-stage {
       background: var(--background);
@@ -279,11 +301,7 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .phase-btns {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
+    .phase-btns { display: flex; gap: 4px; flex-shrink: 0; }
     .phase-btn {
       appearance: none;
       border: 1px solid var(--border);
@@ -384,7 +402,7 @@
     }
     .weight-input::placeholder { color: var(--muted-foreground); }
 
-    /* Blueprint & Calculator */
+    /* Blueprint, Volume Bars & Calculator */
     .hidden { display: none !important; }
     .calc-panel { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
     .calc-head {
@@ -398,19 +416,18 @@
     }
     .calc-head h2 { margin: 0; font-size: 17px; }
     .calc-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted-foreground); }
-    .calc-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+
+    .vol-list { display: flex; flex-direction: column; gap: 10px; }
+    .vol-row { display: grid; grid-template-columns: 160px 1fr 90px; align-items: center; gap: 10px; font-size: 12px; }
+    @media (max-width: 560px) {
+      .vol-row { grid-template-columns: 120px 1fr 78px; gap: 6px; }
     }
-    @media (min-width: 900px) {
-      .calc-layout { grid-template-columns: 5fr 7fr; }
-    }
-    .calc-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .vol-track { height: 10px; background: var(--background); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .vol-fill { height: 100%; border-radius: 999px; }
+
+    .calc-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .calc-layout { grid-template-columns: 5fr 7fr; } }
+    .calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
     .field.span2 { grid-column: span 2; }
     .field span { color: var(--muted-foreground); font-weight: 600; }
@@ -424,36 +441,17 @@
       padding: 7px 10px;
       font-size: 13px;
     }
-    .calc-outputs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (min-width: 600px) {
-      .calc-outputs { grid-template-columns: repeat(3, 1fr); }
-    }
-    .stat-box {
-      border: 1px solid var(--border);
-      background: var(--background);
-      border-radius: 12px;
-      padding: 12px;
-    }
+    .calc-outputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 600px) { .calc-outputs { grid-template-columns: repeat(3, 1fr); } }
+    .stat-box { border: 1px solid var(--border); background: var(--background); border-radius: 12px; padding: 12px; }
     .stat-box.highlight { border-color: var(--primary); }
     .stat-lbl { font-size: 12px; color: var(--muted-foreground); }
     .stat-val { font-size: 20px; font-weight: 800; margin: 3px 0; font-variant-numeric: tabular-nums; }
     .stat-sub { font-size: 12px; color: var(--muted-foreground); }
 
-    .levers-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 720px) {
-      .levers-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 1024px) {
-      .levers-grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    .levers-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .levers-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .levers-grid { grid-template-columns: repeat(3, 1fr); } }
     .lever { padding: 14px; }
     .lever-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--primary); }
     .lever h3 { margin: 4px 0 6px; font-size: 14px; }
@@ -471,10 +469,10 @@
     <!-- Header -->
     <header class="card header">
       <div>
-        <div class="eyebrow"><span class="eyebrow-dot"></span>100% Dây Kháng Lực (Resistance Bands)</div>
-        <h1>Lịch Tập Tăng Cơ Tại Nhà &amp; Minh Họa Dây Kháng Lực</h1>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Chuyên Sâu 5 Buổi • Ưu Tiên #1 Chân → #2 Tay • 100% Dây Kháng Lực</div>
+        <h1>Lịch Tối Ưu Tăng Cơ: Chuyên Sâu Chân &amp; Tay Với Dây Kháng Lực</h1>
         <p class="subtitle">
-          Toàn bộ <strong style="color:var(--foreground)">28 bài tập</strong> chỉ cần bộ dây kháng lực + mỏ neo cửa. Đường xanh dương là <strong style="color:var(--band)">dây kháng lực</strong>, vùng đỏ là nhóm cơ đích.
+          <strong style="color:var(--prio-leg)">Chân tập 3 buổi/tuần</strong> (17–20 hiệp/nhóm cơ) • <strong style="color:var(--prio-arm)">Tay tập 3 buổi/tuần &amp; luôn đặt đầu buổi</strong> (14 hiệp trực tiếp mỗi mặt tay) • Ngực/Lưng/Vai duy trì tăng trưởng bền vững không cướp sức phục hồi.
         </p>
       </div>
       <div class="header-actions">
@@ -483,13 +481,46 @@
       </div>
     </header>
 
+    <!-- 7-Day Schedule Quick Strip -->
+    <div class="week-strip" aria-label="Lịch trình 7 ngày trong tuần">
+      <button class="day-chip" data-daytab="leg1" onclick="switchTab('leg1')">
+        <strong>Thứ 2</strong>
+        <small class="tag-leg">Chân 1 (Đùi trước)</small>
+      </button>
+      <button class="day-chip" data-daytab="arm_upper" onclick="switchTab('arm_upper')">
+        <strong>Thứ 3</strong>
+        <small class="tag-arm">Tay đầu buổi + Trên</small>
+      </button>
+      <div class="day-chip rest">
+        <strong>Thứ 4</strong>
+        <small>Nghỉ hồi phục</small>
+      </div>
+      <button class="day-chip" data-daytab="leg2" onclick="switchTab('leg2')">
+        <strong>Thứ 5</strong>
+        <small class="tag-leg">Chân 2 (Sau &amp; Mông)</small>
+      </button>
+      <button class="day-chip" data-daytab="arm_sh" onclick="switchTab('arm_sh')">
+        <strong>Thứ 6</strong>
+        <small class="tag-arm">Chuyên Tay + Vai</small>
+      </button>
+      <button class="day-chip" data-daytab="leg3_finisher" onclick="switchTab('leg3_finisher')">
+        <strong>Thứ 7</strong>
+        <small class="tag-leg">Chân 3 + Tay &amp; Trên</small>
+      </button>
+      <div class="day-chip rest">
+        <strong>Chủ Nhật</strong>
+        <small>Nghỉ hoàn toàn</small>
+      </div>
+    </div>
+
     <!-- Navigation Tabs -->
     <nav class="tabs-wrap" role="tablist">
-      <button class="tab-btn" role="tab" aria-selected="true" data-tab="upper1" onclick="switchTab('upper1')">Buổi 1: Upper 1</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lower1" onclick="switchTab('lower1')">Buổi 2: Lower 1</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="upper2" onclick="switchTab('upper2')">Buổi 3: Upper 2</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lower2" onclick="switchTab('lower2')">Buổi 4: Lower 2</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="blueprint" onclick="switchTab('blueprint')">⚡ Bí quyết Tăng Cơ với Dây</button>
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="leg1" onclick="switchTab('leg1')">T2: Chân 1 (Đùi trước)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="arm_upper" onclick="switchTab('arm_upper')">T3: Tay + Thân trên</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="leg2" onclick="switchTab('leg2')">T5: Chân 2 (Sau &amp; Mông)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="arm_sh" onclick="switchTab('arm_sh')">T6: Chuyên Tay &amp; Vai</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="leg3_finisher" onclick="switchTab('leg3_finisher')">T7: Chân 3 + Chốt Tay</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="blueprint" onclick="switchTab('blueprint')">⚡ Phân bổ Volume &amp; Calo</button>
     </nav>
 
     <!-- Day Summary Banner -->
@@ -500,11 +531,65 @@
 
     <!-- Blueprint & Calculator Section -->
     <section id="blueprintSection" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Volume Specialization Overview -->
+      <div class="card calc-panel">
+        <div class="calc-head">
+          <div>
+            <h2>Tại sao lịch này giúp CHÂN &amp; TAY phát triển nhanh nhất?</h2>
+            <p>Phân bổ tổng số hiệp chất lượng (Hard Sets) / tuần theo nguyên lý Chuyên sâu (Specialization Block) trong khoa học Hypertrophy.</p>
+          </div>
+          <span class="badge">Chân 3x • Tay 3x • Ngực/Lưng 2x</span>
+        </div>
+        <div class="vol-list">
+          <div class="vol-row">
+            <strong style="color:var(--prio-leg)">#1 Đùi trước (Quads)</strong>
+            <div class="vol-track"><div class="vol-fill" style="width:100%;background:var(--prio-leg);"></div></div>
+            <span><strong>20 hiệp</strong> (3x)</span>
+          </div>
+          <div class="vol-row">
+            <strong style="color:var(--prio-leg)">#1 Đùi sau (Hamstrings)</strong>
+            <div class="vol-track"><div class="vol-fill" style="width:85%;background:var(--prio-leg);"></div></div>
+            <span><strong>17 hiệp</strong> (3x)</span>
+          </div>
+          <div class="vol-row">
+            <strong style="color:var(--prio-leg)">#1 Mông (Glutes)</strong>
+            <div class="vol-track"><div class="vol-fill" style="width:80%;background:var(--prio-leg);"></div></div>
+            <span><strong>~16 hiệp</strong> (3x)</span>
+          </div>
+          <div class="vol-row">
+            <strong style="color:var(--prio-leg)">#1 Bắp chuối (Calves)</strong>
+            <div class="vol-track"><div class="vol-fill" style="width:55%;background:var(--prio-leg);"></div></div>
+            <span><strong>11 hiệp</strong> (3x)</span>
+          </div>
+          <div class="vol-row">
+            <strong style="color:var(--prio-arm)">#2 Tay trước + Cánh tay</strong>
+            <div class="vol-track"><div class="vol-fill" style="width:72%;background:var(--prio-arm);"></div></div>
+            <span><strong>14 hiệp TT</strong> (3x)</span>
+          </div>
+          <div class="vol-row">
+            <strong style="color:var(--prio-arm)">#2 Tay sau (Triceps)</strong>
+            <div class="vol-track"><div class="vol-fill" style="width:72%;background:var(--prio-arm);"></div></div>
+            <span><strong>14 hiệp TT</strong> (3x)</span>
+          </div>
+          <div class="vol-row">
+            <span style="color:var(--muted-foreground)">Vai (3 chiều)</span>
+            <div class="vol-track"><div class="vol-fill" style="width:60%;background:var(--primary);"></div></div>
+            <span><strong>12 hiệp</strong> (2x)</span>
+          </div>
+          <div class="vol-row">
+            <span style="color:var(--muted-foreground)">Ngực &amp; Lưng (cân đối)</span>
+            <div class="vol-track"><div class="vol-fill" style="width:45%;background:var(--muted-foreground);"></div></div>
+            <span><strong>9 + 9 hiệp</strong> (2x)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator -->
       <div class="card calc-panel">
         <div class="calc-head">
           <div>
             <h2>Máy Tính Calo &amp; Macro Tăng Cơ Tối Ưu (Lean Bulk)</h2>
-            <p>Tập dây tại nhà vẫn cần thặng dư nhẹ + đủ Protein thì cơ mới mọc nhanh tối đa.</p>
+            <p>Đùi và mông là nhóm cơ lớn nhất cơ thể — cần đủ Tinh bột (Carbs) và Protein thì tập 3 buổi chân/tuần mới bứt phá.</p>
           </div>
           <span class="badge">Mifflin-St Jeor</span>
         </div>
@@ -531,11 +616,11 @@
               <input id="calcHeight" type="number" min="130" max="220" value="172" oninput="updateCalc()" />
             </label>
             <label class="field span2">
-              <span>Vận động hàng ngày + 4 buổi tập dây</span>
+              <span>Vận động hàng ngày + 5 buổi tập dây</span>
               <select id="calcActivity" onchange="updateCalc()">
-                <option value="1.45">Văn phòng / Học sinh (ngồi nhiều + tập 4 buổi)</option>
-                <option value="1.55" selected>Trung bình (đi bộ 6–8k bước + tập 4–5 buổi)</option>
-                <option value="1.70">Năng động (đi lại nhiều + tập 5 buổi)</option>
+                <option value="1.50">Văn phòng / Học sinh (ngồi nhiều + tập 5 buổi)</option>
+                <option value="1.60" selected>Trung bình (đi bộ 6–8k bước + tập 5 buổi)</option>
+                <option value="1.72">Năng động (đi lại nhiều + tập 5 buổi)</option>
               </select>
             </label>
             <label class="field span2">
@@ -577,42 +662,43 @@
             <div class="stat-box">
               <div class="stat-lbl">Tinh bột (Carbs)</div>
               <div id="outCarbs" class="stat-val">—</div>
-              <div class="stat-sub">Nhiên liệu tập</div>
+              <div class="stat-sub">Nạp mạnh ngày Chân!</div>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- 6 Specialization Principles -->
       <div class="levers-grid">
         <div class="card lever">
-          <div class="lever-tag">Mẹo dây #1 — Sống còn</div>
-          <h3>Căng sẵn dây ngay từ điểm đáy (Pre-Stretch)</h3>
-          <p>Dây kháng lực hay bị chùng ở điểm bắt đầu. Luôn <strong style="color:var(--foreground)">bước xa điểm neo 1 bước</strong> hoặc quấn ngắn dây lại để ngay khi cơ giãn hết cỡ, dây vẫn có lực kéo căng rõ rệt.</p>
+          <div class="lever-tag">Bí quyết #1 — Ưu tiên thứ tự</div>
+          <h3>Nhóm cơ ưu tiên luôn tập ĐẦU buổi</h3>
+          <p>Nghiên cứu chứng minh nhóm cơ tập đầu buổi tăng kích thước nhanh hơn hẳn cuối buổi. Vì vậy <strong style="color:var(--foreground)">Thứ 2 mở đầu bằng Chân</strong>, còn <strong style="color:var(--foreground)">Thứ 3 &amp; Thứ 6 mở đầu thẳng bằng Tay</strong>!</p>
         </div>
         <div class="card lever">
-          <div class="lever-tag">Mẹo dây #2 — Tăng cơ nhanh</div>
-          <h3>Giữ 1 giây ở đỉnh + Hạ chậm 2–3 giây</h3>
-          <p>Dây nặng nhất ở điểm co cơ tối đa. Hãy <strong style="color:var(--foreground)">siết giữ 1 giây ở đỉnh</strong>, sau đó ghìm dây thả về thật chậm 2–3 giây để không bị dây giật ngược lại.</p>
+          <div class="lever-tag">Bí quyết #2 — Tần suất 3x/tuần</div>
+          <h3>Tập dây hồi phục nhanh → Tận dụng 3 lần/tuần</h3>
+          <p>Khác với Squat tạ đòn nặng gây áp lực lớn lên cột sống, dây kháng lực ít mỏi hệ thần kinh hơn nên tập <strong style="color:var(--foreground)">Chân 3x &amp; Tay 3x/tuần</strong> kích hoạt tổng hợp protein cơ gần như liên tục suốt 7 ngày.</p>
         </div>
         <div class="card lever">
-          <div class="lever-tag">Mẹo dây #3 — Tăng tiến</div>
-          <h3>Cách tăng độ nặng không cần mua thêm tạ</h3>
-          <p>1) Tăng số rep từ 10 lên 20. 2) Cầm ngắn dây hoặc bước xa thêm 20cm. 3) Chập 2 dây (vd: Đỏ + Đen). Ghi màu dây + số rep vào ô dưới mỗi thẻ!</p>
+          <div class="lever-tag">Bí quyết #3 — Tải 1 chân cho Chân to</div>
+          <h3>Split Squat + Chập 2 dây để đủ nặng</h3>
+          <p>Muốn đùi to với dây, bài <strong style="color:var(--foreground)">Split Squat 1 chân</strong> và <strong style="color:var(--foreground)">chập 2 dây (vd: Tím + Xanh lá/Đen)</strong> cho Squat, RDL, Hip Thrust là chìa khóa bắt buộc để cơ đùi thực sự bị quá tải.</p>
         </div>
         <div class="card lever">
-          <div class="lever-tag">Đòn bẩy 4 — Cường độ</div>
-          <h3>Tập gần thất bại (RIR 0–1)</h3>
-          <p>Với dây kháng lực, vùng rep hiệu quả nhất là <strong style="color:var(--foreground)">10–20 reps</strong>. Chỉ dừng khi cảm giác cơ nóng rát và không thể kéo/đẩy thêm quá 1–2 cái chuẩn form.</p>
+          <div class="lever-tag">Bí quyết #4 — Tay to 360°</div>
+          <h3>Đủ 3 phần: Đầu dài Tay sau + Biceps + Hammer</h3>
+          <p>Tay sau chiếm ~2/3 chu vi cánh tay (đặc biệt là <strong style="color:var(--foreground)">Overhead Extension</strong>). Kết hợp <strong style="color:var(--foreground)">Bayesian Curl</strong> + <strong style="color:var(--foreground)">Hammer Curl (Brachialis)</strong> sẽ đẩy cánh tay dày lên rõ rệt.</p>
         </div>
         <div class="card lever">
-          <div class="lever-tag">Đòn bẩy 5 — Dinh dưỡng</div>
-          <h3>Protein 1.6–2.2g/kg + Creatine 5g/ngày</h3>
-          <p>Chia đều <strong style="color:var(--foreground)">3–5 bữa đạm/ngày</strong> (thịt, cá, trứng, sữa, whey) và uống đều 5g Creatine mỗi ngày để đẩy thêm được 1–2 rep mỗi hiệp.</p>
+          <div class="lever-tag">Bí quyết #5 — Kỹ thuật dây chuẩn</div>
+          <h3>Căng sẵn ở đáy + Giữ 1s đỉnh + Hạ 2–3s</h3>
+          <p>Luôn bước xa điểm neo hoặc cầm ngắn dây để không bị chùng ở đáy. Dừng <strong style="color:var(--foreground)">1 giây ở điểm căng nhất</strong> và thả chậm 2–3 giây để tối đa hóa sức căng cơ học.</p>
         </div>
         <div class="card lever">
-          <div class="lever-tag">Đòn bẩy 6 — An toàn &amp; Ngủ</div>
-          <h3>Kiểm tra điểm neo &amp; Ngủ 7.5–9 tiếng</h3>
-          <p>Khi neo dây vào cửa, luôn <strong style="color:var(--foreground)">đóng cửa hướng kéo vào khung cửa</strong> để không bị bung bật cửa. Ngủ đủ giấc để cơ bắp phục hồi tối đa.</p>
+          <div class="lever-tag">Bí quyết #6 — Hồi phục &amp; Deload</div>
+          <h3>Ngủ 7.5–9h + Creatine 5g + Deload tuần 7</h3>
+          <p>Lịch chuyên sâu Chân &amp; Tay có mật độ cao. Hãy uống đủ nước, nạp <strong style="color:var(--foreground)">5g Creatine/ngày</strong>, ngủ đủ giấc và tập nhẹ 1 tuần (giảm 50% số hiệp) sau mỗi 6–8 tuần.</p>
         </div>
       </div>
     </section>
@@ -620,460 +706,646 @@
 
 <script>
 const DAY_META = {
-  upper1: {
-    title: "Buổi 1: Upper 1 — Thân trên (Đẩy & Kéo chính bằng dây)",
-    subtitle: "Gợi ý Thứ 2 • ~55–65 phút • Chuẩn bị dây mức trung bình–nặng + mỏ neo cửa",
-    badges: ["Ngực + Lưng + Vai giữa", "Tay trước + Tay sau", "20 hiệp"]
+  leg1: {
+    title: "Thứ 2 — CHÂN 1: Ưu tiên Đùi trước (Quads) & Bắp chuối",
+    subtitle: "Mở đầu tuần khi năng lượng 100% • ~60 phút • Dùng dây dày nhất hoặc chập 2 dây cho Split Squat & Front Squat",
+    badges: ["Ưu tiên #1: Chân", "11 hiệp Đùi trước • 4 hiệp Bắp chuối", "21 hiệp"]
   },
-  lower1: {
-    title: "Buổi 2: Lower 1 — Thân dưới (Squat, Hinge & Bắp chuối)",
-    subtitle: "Gợi ý Thứ 3 • ~55 phút • Dùng dây vòng lớn (Power Band) cho Squat & RDL",
-    badges: ["Đùi trước + Đùi sau + Mông", "Bắp chuối + Bụng", "18 hiệp"]
+  arm_upper: {
+    title: "Thứ 3 — TAY ĐẦU BUỔI + Ngực & Lưng",
+    subtitle: "Tập Tay trước/Tay sau NGAY ĐẦU BUỔI lúc cơ còn sung nhất • ~60 phút",
+    badges: ["Ưu tiên #2: Tay đầu buổi", "8 hiệp Tay • 6 Ngực • 6 Lưng", "23 hiệp"]
   },
-  upper2: {
-    title: "Buổi 3: Upper 2 — Thân trên (Thẩm mỹ chữ V & Vai 3D)",
-    subtitle: "Gợi ý Thứ 5 • ~60 phút • Tập trung giữ 1s ở đỉnh co cơ",
-    badges: ["Xô + Ngực + Vai 3 chiều", "Tay trước + Tay sau", "24 hiệp"]
+  leg2: {
+    title: "Thứ 5 — CHÂN 2: Ưu tiên Đùi sau, Mông & Bắp chuối",
+    subtitle: "Sau 1 ngày nghỉ Thứ 4 • Tập trung chuỗi sau & đẩy hông • ~60 phút",
+    badges: ["Ưu tiên #1: Chân", "8 hiệp Đùi sau • 4 Mông • 4 Bắp chuối", "22 hiệp"]
   },
-  lower2: {
-    title: "Buổi 4: Lower 2 — Thân dưới (Mông, Đùi sau & Cô lập)",
-    subtitle: "Gợi ý Thứ 6 • ~55 phút • Chập 2 dây cho bài Hip Thrust & Good Morning",
-    badges: ["Mông + Đùi sau + Đùi trước", "Bắp chuối + Bụng", "18 hiệp"]
+  arm_sh: {
+    title: "Thứ 6 — CHUYÊN TAY (Biceps • Triceps • Cẳng tay) & Vai 3D",
+    subtitle: "Buổi bơm tay tối đa mọi góc độ + xây khung vai tròn • ~55 phút",
+    badges: ["Ưu tiên #2: Chuyên Tay", "14 hiệp Tay trực tiếp • 9 Vai", "23 hiệp"]
+  },
+  leg3_finisher: {
+    title: "Thứ 7 — CHÂN 3 (Bứt phá) + Superset Tay & Lưng/Ngực",
+    subtitle: "Kích thích Chân & Tay lần 3 trong tuần • 4 bài cuối làm 2 cặp Superset đối kháng chỉ tốn ~60 phút",
+    badges: ["Chốt tuần Chân 3x & Tay 3x", "Superset đối kháng tiết kiệm thời gian", "27 hiệp"]
   },
   blueprint: {
-    title: "Chiến Lược Tăng Cơ Nhanh Nhất Với Dây Kháng Lực",
-    subtitle: "Pre-Stretch + Kiểm soát nhịp hạ + Dinh dưỡng Lean Bulk",
-    badges: ["100% Tại nhà", "10–20 reps/hiệp", "1.8–2.2g Protein/kg"]
+    title: "Chiến Lược Chuyên Sâu: Ưu Tiên Chân #1 → Tay #2",
+    subtitle: "Khoa học phân bổ Volume + Máy tính Calo & Macro cho lịch 5 buổi/tuần",
+    badges: ["100% Dây kháng lực", "Chân 3x • Tay 3x", "Lean Bulk +250 kcal"]
   }
 };
 
 const WORKOUTS = {
-  upper1: [
+  leg1: [
     {
-      id: "band_incline_press",
-      name: "1. Incline Band Chest Press",
-      target: "Ngực trên • Vai trước",
-      anchor: "Neo dây thấp (mép dưới cửa)",
-      prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1",
-      rig: "band_incline_press",
-      phaseLabels: ["Tay thu sát ngực (giãn)", "Đẩy chéo lên 35° (siết)"],
+      id: "l1_split_squat",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân",
+      name: "1. Banded Split Squat (Chùng chân 1 bên)",
+      target: "Đùi trước (Quads) • Mông",
+      anchor: "Chân trước giẫm dây dày, quàng vai",
+      prescription: "4 × 8–12 reps/chân • Nghỉ 2p • RIR 1",
+      rig: "band_split_squat",
+      phaseLabels: ["Đứng thẳng chân trước–sau", "Hạ gối sau sâu sát sàn"],
       cues: [
-        "Quay lưng lại cửa, bước 1 chân lên trước giữ thăng bằng, căng sẵn dây.",
-        "Đẩy hai tay chéo lên góc ~30–45° hướng vào giữa ngực trên, giữ 1s.",
-        "Hạ chậm 2–3 giây về hai bên ngực trên, khuỷu khép 45° so với thân."
+        "Đặt bài này ĐẦU BUỔI THỨ 2 vì tải 1 chân giúp độ nặng gấp đôi Squat 2 chân với cùng 1 sợi dây!",
+        "Đầu gối chân trước hơi đẩy qua mũi chân để kéo giãn tối đa đùi trước.",
+        "Hạ chậm 2–3 giây tới khi gối sau gần chạm sàn, đạp mạnh lên."
       ],
-      mistake: "Tránh để dây cọ sát quá mạnh vào bắp tay gây vướng hoặc chùng dây ở đáy."
+      mistake: "Tránh bước hai chân thẳng hàng (dễ mất thăng bằng) hoặc nhấc gót chân trước."
     },
     {
-      id: "band_seated_row",
-      name: "2. Seated Band Row (Ngồi kéo ngang)",
+      id: "l1_front_squat",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân",
+      name: "2. Banded Front Squat (Chập 2 dây)",
+      target: "Đùi trước • Mông • Core",
+      anchor: "Giẫm hai chân rộng bằng vai + quàng vai trước",
+      prescription: "3 × 10–15 reps • Nghỉ 2.5p • RIR 1",
+      rig: "band_front_squat",
+      phaseLabels: ["Đứng thẳng khóa dây", "Ngồi xổm sâu hết cỡ"],
+      cues: [
+        "Dùng dây nặng nhất hoặc chập 2 dây để tạo đủ lực cản cho đùi trước.",
+        "Giữ thân người thẳng tối đa, ngồi sâu hết tầm (mông thấp hơn gối).",
+        "Đứng lên gần thẳng (không khóa cứng gối để giữ căng cơ liên tục)."
+      ],
+      mistake: "Tránh đổ người chúi về trước quá nhiều hoặc chụm hai đầu gối vào trong."
+    },
+    {
+      id: "l1_quad_ext",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân",
+      name: "3. Seated Band Leg Extension",
+      target: "Đùi trước (nhấn cơ Thẳng đùi)",
+      anchor: "Buộc dây vào chân ghế sau, móc cổ chân",
+      prescription: "4 × 12–20 reps/chân • Nghỉ 1.5p • RIR 0",
+      rig: "band_quad_extension",
+      phaseLabels: ["Gập chân dưới ghế (giãn)", "Đá thẳng chân & giữ 1s"],
+      cues: [
+        "Bài cô lập cực quan trọng vì Squat không phát triển tối đa cơ thẳng đùi (Rectus Femoris).",
+        "Ngả lưng ghế nhẹ ra sau, đá thẳng cẳng chân lên song song sàn và siết cứng 1 giây.",
+        "Đẩy hiệp cuối tới ngưỡng mỏi rát (RIR 0)."
+      ],
+      mistake: "Tránh nhấc mông hoặc đánh đà hông khi đá chân lên."
+    },
+    {
+      id: "l1_rdl",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân",
+      name: "4. Banded Romanian Deadlift (RDL)",
+      target: "Đùi sau • Mông (kích thích chuỗi sau)",
+      anchor: "Giẫm giữa dây, nắm thật ngắn sát ống đồng",
+      prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1–2",
+      rig: "band_rdl",
+      phaseLabels: ["Đứng thẳng siết mông", "Đẩy hông ra sau (giãn)"],
+      cues: [
+        "Nắm dây thấp xuống ngang giữa ống đồng để ngay khi cúi xuống dây vẫn căng sẵn!",
+        "Giữ góc gối chùng cố định ~15°, đẩy mông thẳng ra sau giữ lưng phẳng.",
+        "Siết chặt đùi sau và mông kéo thân đứng thẳng lên."
+      ],
+      mistake: "Tránh gù lưng dưới hoặc để dây bị chùng hoàn toàn ở đáy."
+    },
+    {
+      id: "l1_calf",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân",
+      name: "5. Single-Leg Banded Calf Raise",
+      target: "Bắp chuối (tải gấp đôi trên 1 chân)",
+      anchor: "1 chân giẫm dây trên bậc thềm/chồng sách",
+      prescription: "4 × 12–18 reps/chân • Nghỉ 1p • RIR 0",
+      rig: "band_single_calf",
+      phaseLabels: ["Hạ gót sâu (Giữ 2 giây)", "Nhón gót cao hết cỡ"],
+      cues: [
+        "Đứng 1 chân trên mép bậc thềm, tay kia vịn tường nhẹ để giữ thăng bằng.",
+        "Hạ gót chân sâu nhất có thể dưới mặt bậc và DỪNG ĐỦ 2 GIÂY ở đáy.",
+        "Giữ gối thẳng suốt hiệp, nhón mạnh lên cao nhất có thể."
+      ],
+      mistake: "Tránh nhấp nhanh liên tục không dừng ở điểm giãn."
+    },
+    {
+      id: "l1_crunch",
+      prio: "std",
+      prioText: "Bụng (Core)",
+      name: "6. Kneeling Band Crunch",
+      target: "Cơ bụng 6 múi",
+      anchor: "Neo dây cao (mép trên cửa)",
+      prescription: "3 × 12–20 reps • Nghỉ 1.5p • RIR 0–1",
+      rig: "band_kneeling_crunch",
+      phaseLabels: ["Mở ngực duỗi bụng", "Cuộn cột sống xuống"],
+      cues: [
+        "Quỳ cố định hông (không ngồi thụp mông về gót).",
+        "Cầm dây sát thái dương, cuộn tròn cột sống kéo xương sườn hướng về đùi.",
+        "Giữ 1 giây ở đáy rồi mở ngực chậm lên trên."
+      ],
+      mistake: "Tránh gập ở khớp hông thay vì cuộn tròn cột sống."
+    }
+  ],
+
+  arm_upper: [
+    {
+      id: "au_bayesian",
+      prio: "arm",
+      prioText: "Ưu tiên #2 Tay (Đầu buổi)",
+      name: "1. Bayesian Band Curl (Đầu buổi!)",
+      target: "Tay trước (Đầu dài — giãn tối đa)",
+      anchor: "Neo dây thấp sau lưng",
+      prescription: "4 × 10–15 reps • Nghỉ 1.5p • RIR 0–1",
+      rig: "band_bayesian_curl",
+      phaseLabels: ["Duỗi tay ra sau thân (giãn)", "Cuốn cẳng tay & giữ 1s"],
+      cues: [
+        "Đặt NGAY ĐẦU BUỔI để bắp tay trước nhận 100% lực thần kinh trước khi bị mỏi do kéo lưng!",
+        "Bước tới trước 1 bước để cánh tay bị kéo nhẹ về SAU thân, giữ khuỷu cố định.",
+        "Cuốn dứt khoát lên đỉnh giữ 1 giây, hạ chậm 2–3 giây."
+      ],
+      mistake: "Tránh lao khuỷu tay về phía trước khi cuốn lên."
+    },
+    {
+      id: "au_oh_tricep",
+      prio: "arm",
+      prioText: "Ưu tiên #2 Tay (Đầu buổi)",
+      name: "2. Overhead Band Tricep Extension",
+      target: "Tay sau (Đầu dài — chiếm 2/3 bắp tay)",
+      anchor: "Giẫm gót chân sau lên dây",
+      prescription: "4 × 10–15 reps • Nghỉ 1.5p • RIR 0–1",
+      rig: "band_overhead_tricep",
+      phaseLabels: ["Gập sâu sau gáy (giãn)", "Duỗi thẳng tay qua đầu"],
+      cues: [
+        "Đưa bắp tay thẳng qua đầu giúp đầu dài cơ tay sau kéo giãn hết cỡ — yếu tố giúp tay to nhanh nhất!",
+        "Ép khuỷu tay cố định gần hai bên tai, hạ sâu ra sau gáy rồi duỗi thẳng.",
+        "Siết căng 1 giây ở đỉnh nơi dây nặng nhất."
+      ],
+      mistake: "Tránh xòe khuỷu tay quá rộng hoặc ưỡn thắt lưng."
+    },
+    {
+      id: "au_pushup",
+      prio: "std",
+      prioText: "Ngực + Tay sau",
+      name: "3. Banded Push-Up (Hít đất đeo dây)",
+      target: "Ngực giữa • Tay sau",
+      anchor: "Vòng dây ngang sau lưng",
+      prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1",
+      rig: "band_pushup",
+      phaseLabels: ["Xuống sâu ngực sát sàn", "Đẩy thẳng chống lực dây"],
+      cues: [
+        "Vòng dây ngang xương bả vai, hai tay đè giữ chặt hai đầu dây xuống sàn.",
+        "Khép khuỷu tay ~45°, xuống chậm 2–3 giây rồi đẩy bùng nổ lên.",
+        "Bổ trợ thêm kích thích rất tốt cho cả ngực lẫn tay sau."
+      ],
+      mistake: "Tránh võng thắt lưng hoặc để dây tuột lên cổ."
+    },
+    {
+      id: "au_lat_pull",
+      prio: "std",
+      prioText: "Lưng + Tay trước",
+      name: "4. Kneeling Band Lat Pulldown",
+      target: "Cơ Xô (Lats) • Tay trước",
+      anchor: "Neo dây cao (mép trên cửa)",
+      prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1",
+      rig: "band_lat_pulldown",
+      phaseLabels: ["Vươn cao giãn xô", "Kéo xuống ngang ngực trên"],
+      cues: [
+        "Quỳ trước cửa hơi ngả 10°, lùi xa vừa đủ để dây căng sẵn lúc vươn tay.",
+        "Kéo hai khuỷu tay hướng xuống hông, giữ siết xô 1 giây ở đáy.",
+        "Thả chậm lên cao để dải xô kéo giãn toàn bộ."
+      ],
+      mistake: "Tránh nhún cầu vai sát tai khi thả tay lên."
+    },
+    {
+      id: "au_incline",
+      prio: "std",
+      prioText: "Ngực trên",
+      name: "5. Incline Band Chest Press",
+      target: "Ngực trên • Vai trước",
+      anchor: "Neo dây thấp (mép dưới cửa)",
+      prescription: "3 × 10–15 reps • Nghỉ 1.5–2p • RIR 1",
+      rig: "band_incline_press",
+      phaseLabels: ["Tay thu sát ngực trên", "Đẩy chéo lên 35° (siết)"],
+      cues: [
+        "Quay lưng lại cửa, bước chân trước–sau vững chãi để dây căng sẵn.",
+        "Đẩy hai tay chéo lên góc ~35° hướng vào giữa ngực trên, siết 1 giây.",
+        "Hạ chậm 2–3 giây về hai bên ngực trên."
+      ],
+      mistake: "Tránh đứng quá gần cửa làm mất lực căng khi thu tay về."
+    },
+    {
+      id: "au_row",
+      prio: "std",
+      prioText: "Lưng giữa",
+      name: "6. Seated Band Row (Ngồi kéo ngang)",
       target: "Lưng giữa • Cầu vai • Xô",
       anchor: "Vòng dây qua lòng bàn chân",
       prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1",
       rig: "band_seated_row",
-      phaseLabels: ["Vươn tay giãn lưng", "Kéo về hông & ép bả vai"],
+      phaseLabels: ["Vươn tay giãn lưng", "Kéo về hông & siết bả vai"],
       cues: [
-        "Ngồi thẳng lưng trên sàn, gối hơi chùng nhẹ, móc dây giữa lòng bàn chân.",
-        "Nếu dây lỏng, quấn thêm 1 vòng quanh tay hoặc nắm ngắn dây lại.",
-        "Kéo khuỷu tay lùi về sát hông, giữ ngực ưỡn và siết bả vai 1 giây."
+        "Ngồi thẳng lưng trên thảm, vòng dây qua gan bàn chân (quấn ngắn dây nếu nhẹ).",
+        "Kéo khuỷu tay lùi sát sườn về phía hông, ưỡn ngực siết bả vai 1 giây.",
+        "Thả vai mở về trước có kiểm soát."
       ],
-      mistake: "Tránh gù lưng dưới hoặc ngả người ra sau quá mức để lấy đà."
+      mistake: "Tránh cong gù lưng dưới hoặc ngả lưng quá đà."
     },
     {
-      id: "band_pushup",
-      name: "3. Banded Push-Up (Hít đất đeo dây)",
-      target: "Ngực giữa • Tay sau",
-      anchor: "Vòng dây ngang sau lưng",
-      prescription: "3 × 8–15 reps • Nghỉ 2p • RIR 0–1",
-      rig: "band_pushup",
-      phaseLabels: ["Xuống sâu ngực sát sàn", "Đẩy thẳng lên chống lực dây"],
+      id: "au_lat_raise",
+      prio: "std",
+      prioText: "Vai giữa",
+      name: "7. Cross-Body Band Lateral Raise",
+      target: "Vai giữa (tạo khung vai–tay đẹp)",
+      anchor: "Chân trái giẫm dây, tay phải kéo",
+      prescription: "3 × 15–20 reps/tay • Nghỉ 1p • RIR 0",
+      rig: "band_cross_lateral_raise",
+      phaseLabels: ["Vắt ngang đùi (căng sẵn)", "Dang ngang góc ~80°"],
       cues: [
-        "Vòng dây ngang qua phần lưng giữa/xương bả vai, hai bàn tay đè giữ chặt hai đầu dây xuống sàn.",
-        "Hạ ngực xuống sâu gần chạm sàn (2–3s) với khuỷu tay khép 45°.",
-        "Đẩy dứt khoát lên đỉnh — dây giúp bài hít đất nặng hơn hẳn ở đoạn trên."
+        "Kéo chéo từ chân đối diện giúp dây CĂNG NGAY Ở ĐÁY.",
+        "Vươn tay sang ngang hơi chếch ra trước thân 20°.",
+        "Hạ chậm 2 giây giữ căng cơ vai giữa liên tục."
       ],
-      mistake: "Tránh võng thắt lưng hoặc để dây tuột lên gáy."
-    },
-    {
-      id: "band_lat_pulldown",
-      name: "4. Kneeling Band Lat Pulldown",
-      target: "Cơ Xô (Lats)",
-      anchor: "Neo dây cao (mép trên cửa)",
-      prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1",
-      rig: "band_lat_pulldown",
-      phaseLabels: ["Vươn tay cao giãn xô", "Kéo xuống ngang ngực trên"],
-      cues: [
-        "Quỳ trước cửa, lùi ra sau một chút và hơi ngả thân 10° để dây căng sẵn khi giơ tay.",
-        "Kéo hai khuỷu tay hướng xuống hông, tay nắm về ngang xương đòn.",
-        "Thả chậm lên hết tầm cho vai vươn cao kéo giãn toàn bộ xô."
-      ],
-      mistake: "Tránh co rụt cổ vai hoặc kéo bằng lực bắp tay trước."
-    },
-    {
-      id: "band_lateral_raise",
-      name: "5. Band Lateral Raise (Đứng giẫm dây)",
-      target: "Vai giữa (vai rộng)",
-      anchor: "Giẫm chân lên giữa dây",
-      prescription: "3 × 12–20 reps • Nghỉ 1.5p • RIR 0",
-      rig: "band_lateral_raise",
-      phaseLabels: ["Hạ tay trước đùi", "Dang ngang góc ~80°"],
-      cues: [
-        "Đứng hai chân giẫm lên dây (giang chân rộng hơn nếu muốn tăng độ nặng!).",
-        "Vươn hai tay sang ngang hơi chếch ra trước thân 20–30°.",
-        "Dùng dây màu nhẹ–vừa để giữ đúng form, không nhún cầu vai."
-      ],
-      mistake: "Tránh vung thân người hoặc nâng vai lên sát tai."
-    },
-    {
-      id: "band_overhead_tricep",
-      name: "6. Overhead Band Tricep Extension",
-      target: "Tay sau (Đầu dài)",
-      anchor: "Giẫm gót chân sau lên dây",
-      prescription: "3 × 12–18 reps • Nghỉ 1.5p • RIR 0–1",
-      rig: "band_overhead_tricep",
-      phaseLabels: ["Gập sâu sau đầu (giãn)", "Duỗi thẳng tay qua đầu"],
-      cues: [
-        "Bước chân trước–sau, giẫm chặt một đầu dây dưới chân sau.",
-        "Đưa bắp tay thẳng qua đầu hướng lên trời, giữ khuỷu tay cố định gần tai.",
-        "Hạ cẳng tay xuống sâu sau gáy để kéo giãn đầu dài rồi duỗi thẳng lên."
-      ],
-      mistake: "Tránh xòe khuỷu tay ra hai bên quá rộng."
-    },
-    {
-      id: "band_bayesian_curl",
-      name: "7. Bayesian Band Curl (Cuốn sau lưng)",
-      target: "Tay trước (Đầu dài)",
-      anchor: "Neo dây thấp sau lưng",
-      prescription: "3 × 12–18 reps • Nghỉ 1.5p • RIR 0–1",
-      rig: "band_bayesian_curl",
-      phaseLabels: ["Duỗi tay ra sau thân (giãn)", "Cuốn cẳng tay lên"],
-      cues: [
-        "Quay lưng lại điểm neo thấp, bước tới trước để tay luôn bị kéo nhẹ về SAU thân.",
-        "Giữ cố định khuỷu tay ở phía sau hông, chỉ gập cẳng tay lên.",
-        "Khắc phục nhược điểm lỏng ở đáy của dây nhờ bước xa điểm neo!"
-      ],
-      mistake: "Tránh lao khuỷu tay về trước khi cuốn lên."
+      mistake: "Tránh nghiêng thân người hoặc nhún cầu vai."
     }
   ],
-  lower1: [
+
+  leg2: [
     {
-      id: "band_front_squat",
-      name: "1. Banded Squat / Front Squat",
-      target: "Đùi trước (Quads) • Mông",
-      anchor: "Giẫm hai chân + quàng dây lên vai",
-      prescription: "3 × 10–15 reps • Nghỉ 2.5p • RIR 1–2",
-      rig: "band_front_squat",
-      phaseLabels: ["Đứng thẳng khóa dây", "Ngồi xổm sâu hết cỡ"],
-      cues: [
-        "Đứng rộng bằng vai giẫm chặt dây (dùng dây dày/nặng nhất hoặc chập 2 dây).",
-        "Quàng đầu dây còn lại lên trước vai, giữ khuỷu tay hướng về trước.",
-        "Ngồi xổm xuống sâu tối đa, giữ lưng thẳng và đạp mạnh lên."
-      ],
-      mistake: "Tránh kiễng gót hoặc để đầu gối sụp chụm vào trong."
-    },
-    {
-      id: "band_rdl",
-      name: "2. Banded Romanian Deadlift (RDL)",
+      id: "l2_rdl",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân",
+      name: "1. Banded Romanian Deadlift (Nặng)",
       target: "Đùi sau (Hamstrings) • Mông",
-      anchor: "Giẫm giữa dây, nắm ngắn hai đầu",
-      prescription: "3 × 10–15 reps • Nghỉ 2.5p • RIR 1",
+      anchor: "Giẫm giữa 2 dây chập, nắm thật ngắn",
+      prescription: "4 × 8–12 reps • Nghỉ 2.5p • RIR 1",
       rig: "band_rdl",
-      phaseLabels: ["Đứng thẳng siết mông", "Đẩy hông ra sau (giãn)"],
+      phaseLabels: ["Đứng thẳng khóa hông", "Đẩy hông sâu ra sau (giãn)"],
       cues: [
-        "Đứng hai chân trên dây, cúi nắm thật ngắn dây ở ngang giữa ống đồng để dây căng sẵn!",
-        "Hơi chùng gối cố định ~15°, đẩy mông thẳng ra sau giữ lưng phẳng.",
-        "Khi cảm thấy đùi sau căng hết cỡ thì siết mông đẩy hông đứng thẳng."
+        "Đặt RDL đầu buổi Thứ 5 để đánh tối đa sức mạnh chuỗi cơ sau (đùi sau + mông)!",
+        "Nắm dây thật ngắn (ngang giữa ống đồng) và chập 2 dây nếu có thể.",
+        "Gối hơi chùng 15° cố định, đẩy mông thẳng ra sau, giữ lưng phẳng tuyệt đối."
       ],
-      mistake: "Tránh nắm dây quá dài khiến khi cúi xuống dây bị chùng hoàn toàn."
+      mistake: "Tránh cúi sâu bằng cách gù lưng dưới."
     },
     {
-      id: "band_split_squat",
-      name: "3. Banded Split Squat (Chùng chân)",
-      target: "Đùi trước • Mông (tăng tải gấp đôi)",
+      id: "l2_hip_thrust",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân",
+      name: "2. Banded Hip Thrust (Chập 2 dây)",
+      target: "Cơ Mông lớn (Glutes) • Đùi sau",
+      anchor: "Vắt dây ngang hông, giẫm chặt hai đầu dưới chân",
+      prescription: "4 × 12–18 reps • Nghỉ 2p • RIR 0–1",
+      rig: "band_hip_thrust",
+      phaseLabels: ["Hạ sâu hông xuống sàn", "Đẩy thẳng vai-hông-gối & giữ 1s"],
+      cues: [
+        "Tựa mép dưới xương bả vai lên ghế/sofa, vắt 1–2 dây nặng ngang nếp gấp hông.",
+        "Đẩy mạnh hông lên đỉnh sao cho ống đồng vuông góc 90° sàn, siết cứng mông 1–2 giây!",
+        "Mắt nhìn về đầu gối, không ngửa cổ ra sau."
+      ],
+      mistake: "Tránh đẩy quá cao làm ưỡn võng thắt lưng."
+    },
+    {
+      id: "l2_seated_curl",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân",
+      name: "3. Seated Band Leg Curl",
+      target: "Đùi sau (Hamstrings — giãn tối đa)",
+      anchor: "Neo dây thấp phía trước ghế",
+      prescription: "4 × 12–20 reps • Nghỉ 1.5p • RIR 0",
+      rig: "band_seated_leg_curl",
+      phaseLabels: ["Duỗi thẳng chân (giãn)", "Móc gót sâu dưới gầm ghế"],
+      cues: [
+        "Tư thế ngồi gập hông 90° giúp phát triển đùi sau vượt trội hơn nằm móc theo khoa học!",
+        "Đặt ghế đủ xa điểm neo trước mặt để chân duỗi thẳng vẫn có lực căng.",
+        "Móc sâu gót chân về dưới ghế, giữ 1 giây rồi thả chậm."
+      ],
+      mistake: "Tránh ngả người ra sau hoặc nhấc đùi khỏi mặt ghế."
+    },
+    {
+      id: "l2_split_squat",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân",
+      name: "4. Banded Split Squat (Lần 2 trong tuần)",
+      target: "Đùi trước • Mông",
       anchor: "Chân trước giẫm dây, quàng vai",
       prescription: "3 × 10–15 reps/chân • Nghỉ 2p • RIR 1",
       rig: "band_split_squat",
       phaseLabels: ["Đứng thẳng chân trước–sau", "Hạ gối sau gần chạm sàn"],
       cues: [
-        "Bài tập nặng nhất cho chân tại nhà chỉ với 1 sợi dây vì toàn bộ tải dồn vào 1 chân!",
-        "Chân trước giẫm chặt dây, quàng vòng dây lên vai (hoặc nắm sát hông).",
-        "Hạ thẳng người xuống tới khi gối sau gần chạm sàn, giữ 0.5s rồi đạp lên."
+        "Kích thích Đùi trước lần thứ 2 trong tuần để giữ đà tổng hợp protein.",
+        "Dùng dây vừa–nặng, tập trung vào nhịp hạ chậm 3 giây.",
+        "Giữ ngực mở và lực đạp tập trung vào giữa bàn chân trước."
       ],
-      mistake: "Tránh bước hai chân thẳng hàng như đi trên dây (khó giữ thăng bằng)."
+      mistake: "Tránh nghiêng đổ thân người quá nhiều sang một bên."
     },
     {
-      id: "band_seated_leg_curl",
-      name: "4. Seated Band Leg Curl",
-      target: "Đùi sau (Hamstrings)",
-      anchor: "Neo dây thấp phía trước ghế",
-      prescription: "3 × 12–20 reps • Nghỉ 1.5p • RIR 0–1",
-      rig: "band_seated_leg_curl",
-      phaseLabels: ["Duỗi thẳng chân (giãn)", "Móc gót sâu xuống gầm ghế"],
-      cues: [
-        "Ngồi thẳng trên ghế chắc, neo dây thấp phía trước (vào mép dưới cửa/cột), móc hai cổ chân vào dây.",
-        "Ngồi đủ xa để khi duỗi thẳng chân dây vẫn còn hơi căng.",
-        "Móc mạnh gót chân xuống gầm ghế hết tầm, giữ 1 giây rồi thả chậm."
-      ],
-      mistake: "Tránh ngả người ra sau hoặc nhấc đùi lên khỏi mặt ghế."
-    },
-    {
-      id: "band_standing_calf",
+      id: "l2_calf",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân",
       name: "5. Banded Standing Calf Raise",
       target: "Bắp chuối (Gastrocnemius)",
-      anchor: "Đứng trên bậc thềm + quàng dây lên vai",
-      prescription: "3 × 15–20 reps • Nghỉ 1.5p • RIR 0",
+      anchor: "Đứng 2 chân trên bậc thềm + quàng dây lên vai",
+      prescription: "4 × 15–20 reps • Nghỉ 1.5p • RIR 0",
       rig: "band_standing_calf",
-      phaseLabels: ["Hạ gót sâu (Giữ 2 giây)", "Nhón gót cao hết cỡ"],
+      phaseLabels: ["Hạ gót sâu (Giữ 2 giây)", "Nhón cao hết cỡ"],
       cues: [
-        "Đứng ức bàn chân lên bậc thềm/chồng sách chắc, giẫm dây dưới mũi chân.",
-        "Hạ gót chân xuống sâu dưới mặt bậc và DỪNG 2 GIÂY ở đáy.",
-        "Giữ thẳng gối suốt hiệp, nhón mạnh lên cao nhất có thể."
+        "Chập 2 dây quàng qua vai để đủ nặng khi đứng 2 chân trên bậc thềm.",
+        "Dừng đủ 2 giây ở điểm gót chân hạ thấp nhất để triệt tiêu độ bật gân Achilles.",
+        "Giữ gối thẳng, nhón hết biên độ."
       ],
-      mistake: "Tránh nhấp nhanh liên tục không dừng ở đáy."
+      mistake: "Tránh nhấp nửa biên độ phía trên."
     },
     {
-      id: "band_kneeling_crunch",
-      name: "6. Kneeling Band Crunch (Gập bụng dây)",
-      target: "Cơ bụng 6 múi",
-      anchor: "Neo dây cao (mép trên cửa)",
+      id: "l2_rev_crunch",
+      prio: "std",
+      prioText: "Bụng dưới",
+      name: "6. Banded Reverse Crunch",
+      target: "Bụng dưới & Toàn bộ cơ bụng",
+      anchor: "Neo dây thấp phía dưới chân",
       prescription: "3 × 12–20 reps • Nghỉ 1.5p • RIR 0–1",
-      rig: "band_kneeling_crunch",
-      phaseLabels: ["Mở ngực duỗi bụng", "Cuộn cột sống kéo xuống"],
+      rig: "band_reverse_crunch",
+      phaseLabels: ["Duỗi chân nhẹ giữ căng", "Cuộn xương chậu kéo gối"],
       cues: [
-        "Quỳ trước cửa, giữ hai đầu dây sát hai bên thái dương, hông đứng yên không ngồi về gót.",
-        "Cuộn tròn phần cột sống ngực kéo xương sườn hướng về đùi.",
-        "Giữ 1 giây ở điểm gập sâu nhất rồi thả chậm lên trên."
+        "Móc hai bàn chân vào dây neo thấp dưới chân, nằm ngửa áp sát lưng dưới xuống sàn.",
+        "Kéo gối về ngực và CUỘN XƯƠNG CHẬU nhấc nhẹ mông khỏi sàn.",
+        "Thả chậm về vị trí cũ mà không để lưng dưới bị võng."
       ],
-      mistake: "Tránh gập ở khớp hông (đẩy mông ra sau) thay vì cuộn cột sống."
+      mistake: "Tránh hạ chân quá thấp làm đau thắt lưng."
     }
   ],
-  upper2: [
+
+  arm_sh: [
     {
-      id: "band_straight_arm_pulldown",
-      name: "1. Straight-Arm Band Pulldown",
-      target: "Cơ Xô (cô lập 100%)",
-      anchor: "Neo dây cao (mép trên cửa)",
-      prescription: "3 × 12–18 reps • Nghỉ 1.5–2p • RIR 0–1",
-      rig: "band_straight_arm_pulldown",
-      phaseLabels: ["Đưa tay cao trước mặt (giãn)", "Ép thẳng tay sát đùi"],
-      cues: [
-        "Đứng cách cửa 1 bước, gập hông nhẹ 25–30°, giữ cánh tay gần như thẳng (chùng nhẹ khuỷu).",
-        "Ép mạnh hai tay vòng cung xuống chạm sát đùi trước bằng lực xô.",
-        "Siết chặt xô 1 giây ở đáy rồi thả chậm lên ngang đầu."
-      ],
-      mistake: "Tránh gập khuỷu tay nhiều biến thành bài ấn tay sau."
-    },
-    {
-      id: "band_chest_fly",
-      name: "2. Standing Band Chest Fly (Ép ngực)",
-      target: "Ngực (cô lập giãn & ép)",
-      anchor: "Neo dây ngang ngực sau lưng",
-      prescription: "3 × 12–18 reps • Nghỉ 1.5–2p • RIR 0–1",
-      rig: "band_chest_fly",
-      phaseLabels: ["Mở rộng giãn căng ngực", "Ép chạm hai tay trước ngực"],
-      cues: [
-        "Quay lưng lại điểm neo ngang ngực (hoặc vòng dây trực tiếp qua sau lưng), bước 1 chân lên trước.",
-        "Khuỷu tay hơi cong cố định 15–20°, mở tay ra sau giãn hết ngực.",
-        "Ép hai tay vòng cung vào nhau trước ngực, giữ siết 1 giây."
-      ],
-      mistake: "Tránh gập khuỷu tay lại thành động tác đẩy tạ."
-    },
-    {
-      id: "band_bent_over_row",
-      name: "3. Banded Bent-Over Row",
-      target: "Lưng giữa • Xô • Vai sau",
-      anchor: "Giẫm hai chân lên dây, cầm ngắn",
-      prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1",
-      rig: "band_bent_over_row",
-      phaseLabels: ["Thả tay duỗi sâu xuống", "Kéo về phía hông dưới"],
-      cues: [
-        "Giẫm hai chân rộng bằng vai lên dây (có thể bắt chéo 2 đầu dây thành chữ X cho căng hơn).",
-        "Gập người góc 45°, giữ lưng phẳng tự nhiên, kéo dây về phía rốn/hông.",
-        "Siết bả vai 1 giây ở đỉnh, hạ chậm có kiểm soát."
-      ],
-      mistake: "Tránh gù lưng hoặc giật người đứng thẳng dậy."
-    },
-    {
-      id: "band_single_arm_row",
-      name: "4. Single-Arm Band Row (Kéo 1 tay)",
-      target: "Xô dưới • Lưng",
-      anchor: "Neo dây ngang bụng/ngực",
-      prescription: "3 × 12–15 reps/tay • Nghỉ 1.5p • RIR 0–1",
-      rig: "band_single_arm_row",
-      phaseLabels: ["Vươn vai về trước (giãn)", "Kéo khuỷu về hông"],
-      cues: [
-        "Đứng bước chân trước–sau đối diện điểm neo ngang bụng.",
-        "Kéo tay theo đường thấp sát sườn về phía túi quần (không kéo cao lên vai).",
-        "Thả bả vai mở về phía trước ở điểm duỗi để giãn tối đa cơ xô."
-      ],
-      mistake: "Tránh xoay vặn cả thân người để kéo dây nặng."
-    },
-    {
-      id: "band_shoulder_press",
-      name: "5. Banded Overhead Shoulder Press",
-      target: "Vai trước • Vai giữa",
-      anchor: "Giẫm hai chân (hoặc 1 chân sau)",
-      prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1",
-      rig: "band_shoulder_press",
-      phaseLabels: ["Hạ tay ngang vai", "Đẩy thẳng lên đỉnh đầu"],
-      cues: [
-        "Giẫm dây dưới chân, đưa tay nắm dây lên ngang vai (lòng bàn tay hướng về trước).",
-        "Đưa khuỷu tay hơi chếch ra trước 30°, siết chặt bụng & mông để không võng lưng.",
-        "Đẩy thẳng lên đỉnh đầu, hạ chậm 2–3 giây xuống ngang cằm/vai."
-      ],
-      mistake: "Tránh ưỡn ngửa thắt lưng khi đẩy đoạn cuối."
-    },
-    {
-      id: "band_cross_lateral_raise",
-      name: "6. Cross-Body Band Lateral Raise",
-      target: "Vai giữa (căng ngay từ đáy)",
-      anchor: "Chân trái giẫm dây, tay phải kéo",
-      prescription: "3 × 15–20 reps/tay • Nghỉ 1p • RIR 0",
-      rig: "band_cross_lateral_raise",
-      phaseLabels: ["Tay vắt trước đùi (căng sẵn)", "Dang ngang góc 80°"],
-      cues: [
-        "Kéo chéo từ chân đối diện giúp dây CĂNG NGAY Ở ĐÁY — khắc phục hoàn toàn điểm yếu của dây!",
-        "Tay còn lại vịn hông hoặc ghế giữ ổn định thân người.",
-        "Vươn tay ngang thân góc ~80°, hơi chếch về trước 20°."
-      ],
-      mistake: "Tránh nghiêng cả người sang bên để vung dây lên."
-    },
-    {
-      id: "band_face_pull",
-      name: "7. Band Face Pull (Kéo dây vai sau)",
-      target: "Vai sau • Lưng trên (giữ khỏe khớp vai)",
-      anchor: "Neo dây ngang mặt/ngực trên",
-      prescription: "3 × 15–20 reps • Nghỉ 1.5p • RIR 0–1",
-      rig: "band_face_pull",
-      phaseLabels: ["Tay duỗi về trước", "Kéo về trán & mở xoay vai"],
-      cues: [
-        "Nắm dây bằng cả hai tay, lùi ra sau cho dây căng sẵn.",
-        "Kéo dây hướng về phía trán đồng thời dang hai bàn tay ra hai bên tai (tư thế 'flex bắp tay').",
-        "Giữ siết vai sau 1 giây ở đỉnh."
-      ],
-      mistake: "Tránh hạ khuỷu tay quá thấp hoặc ngả lưng về sau."
-    },
-    {
-      id: "band_bicep_curl",
-      name: "8A. Standing Band Bicep Curl",
-      target: "Tay trước (Biceps)",
+      id: "as_bicep_curl",
+      prio: "arm",
+      prioText: "Ưu tiên #2 Chuyên Tay",
+      name: "1. Standing Band Bicep Curl",
+      target: "Tay trước (Toàn bộ Biceps)",
       anchor: "Giẫm hai chân lên dây",
-      prescription: "3 × 12–18 reps • Nghỉ 1p • RIR 0",
+      prescription: "4 × 10–15 reps • Nghỉ 1.5p • RIR 0–1",
       rig: "band_bicep_curl",
-      phaseLabels: ["Duỗi thẳng tay xuống", "Cuốn lên hết cỡ"],
+      phaseLabels: ["Duỗi tay xuống căng sẵn", "Cuốn lên siết đỉnh 1s"],
       cues: [
-        "Giang chân rộng hơn hoặc quấn dây quanh bàn chân để tăng độ căng.",
-        "Ép chặt khuỷu tay cố định bên sườn, cuốn cẳng tay lên hết cỡ.",
-        "Giữ 1 giây ở đỉnh nơi dây căng nhất rồi hạ chậm 2–3 giây."
+        "Mở đầu ngày Chuyên Tay bằng bài xây khối lượng chính cho tay trước.",
+        "Giang chân rộng hơn hoặc quấn 1 vòng quanh bàn chân để tăng độ nặng.",
+        "Ép chặt khuỷu tay bên sườn, xoay nhẹ ngón út lên trên khi cuốn, giữ đỉnh 1 giây."
       ],
       mistake: "Tránh đánh võng lưng hoặc đưa khuỷu tay ra trước."
     },
     {
-      id: "band_tricep_pushdown",
-      name: "8B. Band Tricep Pushdown",
-      target: "Tay sau (Đầu ngoài & Trong)",
+      id: "as_pushdown",
+      prio: "arm",
+      prioText: "Ưu tiên #2 Chuyên Tay",
+      name: "2. Band Tricep Pushdown",
+      target: "Tay sau (Đầu ngoài & Đầu trong)",
       anchor: "Neo dây cao (mép trên cửa)",
-      prescription: "3 × 12–20 reps • Nghỉ 1p • RIR 0",
+      prescription: "4 × 12–18 reps • Nghỉ 1.5p • RIR 0–1",
       rig: "band_tricep_pushdown",
-      phaseLabels: ["Cẳng tay gập >90°", "Ấn thẳng duỗi hết tay"],
+      phaseLabels: ["Cẳng tay gập >90°", "Ấn thẳng khóa chặt tay sau"],
       cues: [
-        "Đứng gần cửa, hơi nghiêng người về trước, ép chặt khuỷu tay sát sườn.",
-        "Cho cẳng tay gập lên cao hơn 90° ở điểm trên rồi ấn thẳng xuống.",
-        "Có thể làm luân phiên không nghỉ với bài Cuốn tay trước 8A."
+        "Ép chặt khuỷu tay cố định bên sườn, hơi nghiêng người về trước 10°.",
+        "Cho cẳng tay gập qua góc 90° ở đỉnh rồi ấn mạnh thẳng xuống dưới.",
+        "Ở đáy hơi tách nhẹ hai đầu dây sang hai bên để siết cứng tay sau 1 giây."
       ],
-      mistake: "Tránh đẩy khuỷu tay trôi về phía trước rồi đè người lên dây."
+      mistake: "Tránh đè trọng lượng cơ thể xuống dây thay vì duỗi khuỷu tay."
+    },
+    {
+      id: "as_hammer",
+      prio: "arm",
+      prioText: "Ưu tiên #2 Dày cánh tay",
+      name: "3. Band Hammer Curl (Cuốn búa)",
+      target: "Cơ Cánh tay (Brachialis) • Cẳng tay",
+      anchor: "Giẫm hai chân, cầm dây dọc (ngón cái hướng lên)",
+      prescription: "3 × 12–18 reps • Nghỉ 1.5p • RIR 0",
+      rig: "band_hammer_curl",
+      phaseLabels: ["Duỗi tay dọc thân", "Cuốn dọc (ngón cái lên)"],
+      cues: [
+        "Bí quyết làm bắp tay nhìn DÀY và cẳng tay vạm vỡ: đánh vào cơ Brachialis nằm dưới Biceps!",
+        "Giữ cổ tay trung tính (lòng bàn tay hướng vào nhau, ngón cái chĩa lên trần) suốt cả hiệp.",
+        "Giữ đỉnh 1 giây rồi hạ chậm 2–3 giây."
+      ],
+      mistake: "Tránh xoay ngửa cổ tay giữa chừng hoặc vung vai."
+    },
+    {
+      id: "as_oh_tricep",
+      prio: "arm",
+      prioText: "Ưu tiên #2 Chuyên Tay",
+      name: "4. Overhead Band Tricep Extension",
+      target: "Tay sau (Đầu dài — bơm tối đa)",
+      anchor: "Giẫm chân sau lên dây (hoặc neo thấp sau lưng)",
+      prescription: "3 × 12–18 reps • Nghỉ 1.5p • RIR 0",
+      rig: "band_overhead_tricep",
+      phaseLabels: ["Gập sâu sau gáy (giãn)", "Duỗi thẳng tay qua đầu"],
+      cues: [
+        "Kết hợp Pushdown (đầu ngoài/trong) + Overhead (đầu dài) giúp tay sau phát triển toàn diện 3 đầu!",
+        "Hạ sâu hết tầm ra sau đầu, không để khuỷu tay xòe rộng.",
+        "Hiệp cuối cùng có thể bước gần lại 1 bước (giảm lực) để làm thêm 5–6 rep Drop-set!"
+      ],
+      mistake: "Tránh giật hông hoặc võng lưng dưới khi mỏi."
+    },
+    {
+      id: "as_sh_press",
+      prio: "std",
+      prioText: "Vai + Tay sau",
+      name: "5. Banded Overhead Shoulder Press",
+      target: "Vai trước • Vai giữa • Tay sau",
+      anchor: "Giẫm dây bằng hai chân",
+      prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1",
+      rig: "band_shoulder_press",
+      phaseLabels: ["Hạ tay ngang vai", "Đẩy thẳng lên đỉnh đầu"],
+      cues: [
+        "Vai tròn dày sẽ làm cánh tay nhìn thẩm mỹ và nổi khối hơn rất nhiều.",
+        "Đưa khuỷu tay hơi chếch trước 30°, siết chặt bụng & mông giữ thẳng lưng.",
+        "Đẩy thẳng lên đỉnh đầu, hạ chậm 2–3 giây ngang vai."
+      ],
+      mistake: "Tránh ưỡn ngửa lưng dưới khi đẩy đoạn cuối."
+    },
+    {
+      id: "as_lat_raise",
+      prio: "std",
+      prioText: "Vai giữa",
+      name: "6. Band Lateral Raise",
+      target: "Vai giữa (khung vai rộng)",
+      anchor: "Giẫm hai chân lên giữa dây",
+      prescription: "3 × 15–20 reps • Nghỉ 1p • RIR 0",
+      rig: "band_lateral_raise",
+      phaseLabels: ["Hạ tay trước đùi", "Dang ngang góc ~80°"],
+      cues: [
+        "Vươn hai tay xa ra hai bên tường, hơi chếch về trước mặt phẳng thân 20–30°.",
+        "Hạ chậm 2 giây, không nhún cầu vai.",
+        "Chỉnh độ rộng chân giẫm dây để tăng/giảm độ nặng."
+      ],
+      mistake: "Tránh vung lưng lấy đà."
+    },
+    {
+      id: "as_face_pull",
+      prio: "std",
+      prioText: "Vai sau & Khớp vai",
+      name: "7. Band Face Pull",
+      target: "Vai sau • Lưng trên (bảo vệ khớp vai)",
+      anchor: "Neo dây ngang mặt/ngực trên",
+      prescription: "3 × 15–20 reps • Nghỉ 1p • RIR 0–1",
+      rig: "band_face_pull",
+      phaseLabels: ["Tay duỗi về trước", "Kéo về trán & mở xoay vai"],
+      cues: [
+        "Kéo dây về phía trán đồng thời dang hai mu bàn tay mở rộng ra hai bên tai.",
+        "Giữ khuỷu tay cao ngang vai và siết vai sau 1 giây ở đỉnh.",
+        "Giúp vai tròn 3D và chống chấn thương khớp vai khi tập tay/ngực nhiều."
+      ],
+      mistake: "Tránh hạ khuỷu tay thấp biến thành bài kéo lưng."
     }
   ],
-  lower2: [
+
+  leg3_finisher: [
     {
-      id: "band_good_morning",
-      name: "1. Banded Good Morning",
+      id: "l3_front_squat",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân (Lần 3)",
+      name: "1. Banded Front Squat",
+      target: "Đùi trước (Quads) • Mông",
+      anchor: "Giẫm hai chân + quàng dây lên vai",
+      prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1–2",
+      rig: "band_front_squat",
+      phaseLabels: ["Đứng thẳng khóa dây", "Ngồi xổm sâu hết cỡ"],
+      cues: [
+        "Kích thích Đùi trước lần thứ 3 trong tuần — đẩy tần suất tổng hợp cơ đùi lên mức tối đa!",
+        "Tập mượt, xuống sâu hết biên độ và kiểm soát nhịp hạ 2–3 giây.",
+        "Nghỉ trọn ngày Chủ nhật sau buổi này nên có thể tập hết mình."
+      ],
+      mistake: "Tránh kiễng gót hoặc để lưng trên gù xuống."
+    },
+    {
+      id: "l3_good_morning",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân (Lần 3)",
+      name: "2. Banded Good Morning",
       target: "Đùi sau • Mông • Dựng sống lưng",
-      anchor: "Giẫm hai chân + quàng dây sau cổ/vai",
+      anchor: "Giẫm hai chân + quàng dây sau cầu vai",
       prescription: "3 × 10–15 reps • Nghỉ 2p • RIR 1",
       rig: "band_good_morning",
       phaseLabels: ["Đứng thẳng siết mông", "Gập hông đẩy mông ra sau"],
       cues: [
-        "Đứng giẫm dây, quàng đầu dây qua phần cầu vai sau gáy (giữ hai tay ghìm dây trước ngực cho êm cổ).",
-        "Gối hơi chùng cố định ~15°, đẩy mông ra sau đến khi thân gần song song mặt sàn.",
-        "Siết chặt mông và đùi sau để kéo thân người đứng thẳng dậy."
+        "Giữ hai tay ghìm dây trước ngực để đệm êm phần sau vai, không đè lên đốt sống cổ.",
+        "Gối hơi chùng cố định ~15°, đẩy mông ra sau đến khi thân gần song song sàn.",
+        "Siết chặt đùi sau và mông kéo thân đứng thẳng."
       ],
-      mistake: "Tránh để dây đè lên đốt sống cổ trên hoặc cong gù lưng."
+      mistake: "Tránh cong gù lưng dưới khi gập xuống."
     },
     {
-      id: "band_lying_leg_curl",
-      name: "2. Prone Band Leg Curl (Nằm sấp móc chân)",
+      id: "l3_quad_ext",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân (Lần 3)",
+      name: "3. Seated Band Leg Extension",
+      target: "Đùi trước (Bơm máu tối đa)",
+      anchor: "Buộc dây vào chân ghế sau",
+      prescription: "3 × 15–20 reps/chân • Nghỉ 1p • RIR 0",
+      rig: "band_quad_extension",
+      phaseLabels: ["Gập chân dưới ghế (giãn)", "Đá thẳng chân & siết 1s"],
+      cues: [
+        "Bài cô lập ít gây mệt mỏi toàn thân, cực lý tưởng để chốt khối lượng Đùi trước 20 hiệp/tuần.",
+        "Siết cứng đùi trước 1 giây ở đỉnh mỗi rep.",
+        "Đẩy hiệp cuối tới mỏi rát hoàn toàn (RIR 0)."
+      ],
+      mistake: "Tránh nhấc mông rời ghế khi đá lên."
+    },
+    {
+      id: "l3_prone_curl",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân (Lần 3)",
+      name: "4. Prone Band Leg Curl (Nằm sấp)",
       target: "Đùi sau (Hamstrings)",
       anchor: "Neo dây thấp sau gót chân",
-      prescription: "3 × 12–20 reps • Nghỉ 1.5p • RIR 0–1",
+      prescription: "3 × 12–20 reps • Nghỉ 1.5p • RIR 0",
       rig: "band_lying_leg_curl",
-      phaseLabels: ["Duỗi thẳng chân chậm", "Móc gót về sát mông"],
+      phaseLabels: ["Duỗi thẳng chân chậm", "Móc gót chạm gần mông"],
       cues: [
-        "Nằm sấp trên thảm, móc hai cổ chân vào dây đã neo thấp phía sau.",
-        "Ép chặt xương mu (hông trước) dính xuống sàn suốt cả hiệp.",
-        "Móc gót về chạm gần mông, giữ 1 giây rồi thả chậm 2–3 giây."
+        "Nằm sấp ép chặt xương mu (hông trước) dính sàn để cô lập hoàn toàn đùi sau.",
+        "Chốt tổng khối lượng Đùi sau đạt 17 hiệp chất lượng/tuần.",
+        "Giữ đỉnh 1 giây và thả chậm 2–3 giây."
       ],
-      mistake: "Tránh nhổng mông lên cao theo đà mỗi lần gập chân."
+      mistake: "Tránh nhổng mông lên cao khi gập chân."
     },
     {
-      id: "band_hip_thrust",
-      name: "3. Banded Hip Thrust (Đẩy hông với dây)",
-      target: "Cơ Mông lớn (Glutes) • Đùi sau",
-      anchor: "Giẫm hai chân giữ đầu dây, dây vắt qua hông",
-      prescription: "3 × 12–20 reps • Nghỉ 2p • RIR 0–1",
-      rig: "band_hip_thrust",
-      phaseLabels: ["Hạ sâu hông xuống sàn", "Đẩy hông lên thẳng hàng & giữ 1s"],
-      cues: [
-        "Tựa mép dưới xương bả vai lên ghế/sofa, vắt dây dày (hoặc chập 2 dây) ngang qua nếp gấp hông.",
-        "Hai bàn chân giẫm chặt hai đầu dây xuống sàn (hoặc dùng tay ghìm chặt dây sát sàn).",
-        "Đẩy mạnh lên đỉnh sao cho vai–hông–gối thẳng hàng, cẳng chân vuông góc 90° với sàn, giữ 1 giây!"
-      ],
-      mistake: "Tránh ngửa cổ ra sau hoặc đẩy quá cao làm võng thắt lưng."
-    },
-    {
-      id: "band_quad_extension",
-      name: "4. Seated Band Leg Extension",
-      target: "Đùi trước (cơ Thẳng đùi)",
-      anchor: "Vòng dây vào chân ghế phía sau",
-      prescription: "3 × 15–20 reps/chân • Nghỉ 1.5p • RIR 0",
-      rig: "band_quad_extension",
-      phaseLabels: ["Gập chân dưới ghế (giãn)", "Đá thẳng chân ra trước"],
-      cues: [
-        "Ngồi trên ghế chắc, buộc vòng dây vào chân ghế sau và móc vào cổ chân.",
-        "Hơi ngả lưng ra sau một chút để căng cơ thẳng đùi tốt hơn.",
-        "Đá thẳng chân lên song song mặt sàn, giữ 1 giây rồi hạ chậm."
-      ],
-      mistake: "Tránh nhấc mông rời khỏi ghế khi đá lên."
-    },
-    {
-      id: "band_single_calf",
+      id: "l3_calf",
+      prio: "leg",
+      prioText: "Ưu tiên #1 Chân (Lần 3)",
       name: "5. Single-Leg Banded Calf Raise",
-      target: "Bắp chuối (nặng gấp đôi trên 1 chân)",
+      target: "Bắp chuối (Tần suất 3x/tuần)",
       anchor: "1 chân giẫm dây trên bậc thềm",
-      prescription: "3 × 12–18 reps/chân • Nghỉ 1p • RIR 0",
+      prescription: "3 × 15–20 reps/chân • Nghỉ 45s • RIR 0",
       rig: "band_single_calf",
       phaseLabels: ["Hạ gót sâu (Giữ 2 giây)", "Nhón cao hết cỡ"],
       cues: [
-        "Đứng 1 chân trên mép bậc thềm, giẫm dây dưới mũi chân và kéo căng lên vai/tay.",
-        "Tay còn lại vịn nhẹ vào tường để giữ thăng bằng, dồn 100% lực vào bắp chuối.",
-        "Dừng đủ 2 giây ở đáy giãn sâu mỗi rep."
+        "Bắp chuối cần tần suất cao (3x/tuần) kết hợp giữ đáy 2 giây mới phá vỡ được sự lì lợm.",
+        "Đổi chân liên tục không cần nghỉ lâu giữa hai chân.",
+        "Giữ gối thẳng tự nhiên."
       ],
-      mistake: "Tránh co đầu gối khi nhón lên."
+      mistake: "Tránh nhấp nhanh bằng độ bật của gân."
     },
     {
-      id: "band_reverse_crunch",
-      name: "6. Banded Reverse Crunch (Nằm cuộn bụng)",
-      target: "Bụng dưới & Toàn bộ bụng",
-      anchor: "Neo dây thấp phía dưới chân",
-      prescription: "3 × 12–20 reps • Nghỉ 1.5p • RIR 0–1",
-      rig: "band_reverse_crunch",
-      phaseLabels: ["Duỗi chân nhẹ giữ căng", "Cuộn xương chậu kéo gối về ngực"],
+      id: "l3_sup1_bicep",
+      prio: "arm",
+      prioText: "Superset 1A • Tay 3x",
+      name: "6A. Bayesian Band Curl (Superset)",
+      target: "Tay trước (Kích thích lần 3/tuần)",
+      anchor: "Neo dây thấp sau lưng",
+      prescription: "3 × 12–18 reps • Luân phiên 6B (nghỉ 45s) • RIR 0",
+      rig: "band_bayesian_curl",
+      phaseLabels: ["Duỗi tay ra sau (giãn)", "Cuốn lên siết đỉnh 1s"],
       cues: [
-        "Nằm ngửa trên thảm, móc hai bàn chân vào dây neo thấp ở phía dưới chân.",
-        "Kéo gối hướng về ngực và CUỘN HÔNG/XƯƠNG CHẬU nhấc nhẹ khỏi sàn.",
-        "Duỗi chân ra chậm có kiểm soát, không để lưng dưới bị nhấc võng lên."
+        "Làm xong 1 hiệp 6A → nghỉ 45s → làm ngay 1 hiệp 6B (Tay sau) để bơm tay cực đã và tiết kiệm thời gian!",
+        "Bước xa điểm neo để dây căng sẵn ngay khi tay duỗi sau thân.",
+        "Chốt tổng 14 hiệp Tay trước trực tiếp/tuần."
       ],
-      mistake: "Tránh hạ chân sát sàn làm thắt lưng bị võng cong."
+      mistake: "Tránh đưa khuỷu tay lao về trước."
+    },
+    {
+      id: "l3_sup1_tricep",
+      prio: "arm",
+      prioText: "Superset 1B • Tay 3x",
+      name: "6B. Band Tricep Pushdown (Superset)",
+      target: "Tay sau (Kích thích lần 3/tuần)",
+      anchor: "Neo dây cao (mép trên cửa)",
+      prescription: "3 × 12–18 reps • Luân phiên 6A (nghỉ 45s) • RIR 0",
+      rig: "band_tricep_pushdown",
+      phaseLabels: ["Cẳng tay gập >90°", "Ấn thẳng khóa tay sau"],
+      cues: [
+        "Superset đối kháng Tay trước / Tay sau giúp tăng lưu lượng máu bơm vào toàn bộ cánh tay.",
+        "Ép khuỷu tay cố định bên sườn, ấn dứt khoát và giữ 1 giây ở đáy.",
+        "Chốt tổng 14 hiệp Tay sau trực tiếp/tuần."
+      ],
+      mistake: "Tránh đè thân người theo dây."
+    },
+    {
+      id: "l3_sup2_row",
+      prio: "std",
+      prioText: "Superset 2A • Lưng 2x",
+      name: "7A. Single-Arm Band Row (Superset)",
+      target: "Xô dưới • Lưng (duy trì tần suất 2x)",
+      anchor: "Neo dây ngang bụng",
+      prescription: "3 × 12–15 reps/tay • Luân phiên 7B • RIR 1",
+      rig: "band_single_arm_row",
+      phaseLabels: ["Vươn vai về trước (giãn)", "Kéo khuỷu sát hông"],
+      cues: [
+        "Đảm bảo Lưng vẫn được tập 2 lần/tuần (tổng 9 hiệp) để tăng trưởng đều cùng Chân và Tay.",
+        "Kéo tay theo đường thấp về phía túi quần, siết xô 1 giây.",
+        "Làm luân phiên với bài 7B (Ép ngực) để kết thúc buổi gọn trong 60 phút."
+      ],
+      mistake: "Tránh xoay vặn thân người giật dây."
+    },
+    {
+      id: "l3_sup2_fly",
+      prio: "std",
+      prioText: "Superset 2B • Ngực 2x",
+      name: "7B. Standing Band Chest Fly (Superset)",
+      target: "Ngực (duy trì tần suất 2x)",
+      anchor: "Neo dây ngang ngực sau lưng",
+      prescription: "3 × 12–18 reps • Luân phiên 7A • RIR 0–1",
+      rig: "band_chest_fly",
+      phaseLabels: ["Mở rộng giãn căng ngực", "Ép chạm hai tay trước ngực"],
+      cues: [
+        "Đảm bảo Ngực đạt đủ 9 hiệp chất lượng & tần suất 2 lần/tuần.",
+        "Khuỷu tay cong nhẹ cố định ~15–20°, mở tay giãn căng ngực rồi ép chặt trước ngực 1 giây.",
+        "Hít thở đều, hạ chậm có kiểm soát."
+      ],
+      mistake: "Tránh gập khuỷu biến bài ép ngực thành đẩy ngực."
     }
   ]
 };
@@ -1231,13 +1503,6 @@ const RIGS = {
     const back = ghost ? "" : doorAnchor(74, 28) + bandLine([74, 28], hd);
     return { back, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, -6, 7.5, "var(--error)") + arrowHint(shA, shB, -16, -12)) };
   },
-  band_straight_arm_pulldown: (t, ghost) => {
-    const ankle = [186, 174], knee = [184, 142], hip = [186, 108], sh = [172, 66], head = [162, 48];
-    const elA = [146, 52], hdA = [122, 40], elB = [174, 96], hdB = [178, 122];
-    const el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
-    const back = ghost ? "" : doorAnchor(72, 26) + bandLine([72, 26], hd);
-    return { back, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd, toe: [176, 174] }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, 6, 8, "var(--error)") + arrowHint(hdA, hdB, -14, 10)) };
-  },
   band_chest_fly: (t, ghost) => {
     const hip = [156, 108], sh = [160, 64], head = [164, 44], knee = [168, 142], ankle = [176, 174];
     const elA = [138, 68], hdA = [120, 72], elB = [186, 70], hdB = [210, 70];
@@ -1245,13 +1510,6 @@ const RIGS = {
     const extraLeg = ghost ? "" : seg(hip, [146, 142], 9, "var(--muted-foreground)", 0.5) + seg([146, 142], [138, 174], 7.5, "var(--muted-foreground)", 0.5);
     const back = ghost ? "" : doorAnchor(70, 78) + bandLine([70, 78], hd);
     return { back, body: extraLeg + drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, 6, 7.5, "var(--error)") + arrowHint(hdA, hdB, 0, -16)) };
-  },
-  band_bent_over_row: (t, ghost) => {
-    const ankle = [154, 174], knee = [158, 142], hip = [134, 108], sh = [178, 84], head = [194, 76];
-    const elA = [178, 112], hdA = [174, 140], elB = [146, 76], hdB = [152, 104];
-    const el = lerpPt(elA, elB, t), hd = lerpPt(hdA, hdB, t);
-    const back = ghost ? "" : bandLine(ankle, hd, 3.5);
-    return { back, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(hip, sh, -6, 8, "var(--error)") + arrowHint(hdA, hdB, 18, 0)) };
   },
   band_single_arm_row: (t, ghost) => {
     const hip = [162, 110], sh = [152, 66], head = [148, 48], knee = [148, 142], ankle = [138, 174];
@@ -1286,6 +1544,14 @@ const RIGS = {
     const hdA = [162, 118], hdB = [174, 68], hd = lerpPt(hdA, hdB, t);
     const back = ghost ? "" : bandLine(ankle, hd, 3.4);
     return { back, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + (ghost ? "" : muscleOverlay(sh, el, 4.5, 6.5, "var(--error)") + arrowHint(hdA, hdB, 14, 0)) };
+  },
+  band_hammer_curl: (t, ghost) => {
+    const hip = [152, 108], sh = [154, 62], head = [156, 44], knee = [156, 142], ankle = [156, 174], el = [156, 90];
+    const hdA = [160, 118], hdB = [178, 72], hd = lerpPt(hdA, hdB, t);
+    const back = ghost ? "" : bandLine(ankle, hd, 3.4);
+    const grip = ghost ? "" : `<line x1="${hd[0].toFixed(1)}" y1="${(hd[1]-6).toFixed(1)}" x2="${hd[0].toFixed(1)}" y2="${(hd[1]+6).toFixed(1)}" stroke="var(--foreground)" stroke-width="3" stroke-linecap="round"/>`;
+    const m = ghost ? "" : muscleOverlay(sh, el, 4.5, 6.5, "var(--error)") + muscleOverlay(el, hd, -3.5, 5.5, "var(--error)");
+    return { back, body: drawSideBody({ hip, sh, head, knee, ankle, el, hd }, ghost ? 0.16 : 1) + m + grip + (ghost ? "" : arrowHint(hdA, hdB, 16, 0)) };
   },
   band_tricep_pushdown: (t, ghost) => {
     const hip = [146, 108], sh = [156, 64], head = [164, 46], knee = [154, 142], ankle = [158, 174], el = [152, 92];
@@ -1348,15 +1614,15 @@ function renderExerciseSVG(rigKey, t, ghostPhase = 1) {
 }
 
 function loadLogs() {
-  try { return JSON.parse(localStorage.getItem("gym_band_tracker_v1") || "{}"); }
+  try { return JSON.parse(localStorage.getItem("gym_band_prio_v2") || "{}"); }
   catch { return {}; }
 }
 function saveLogs(logs) {
-  try { localStorage.setItem("gym_band_tracker_v1", JSON.stringify(logs)); } catch {}
+  try { localStorage.setItem("gym_band_prio_v2", JSON.stringify(logs)); } catch {}
 }
 
 let logs = loadLogs();
-let activeTab = "upper1";
+let activeTab = "leg1";
 let globalPlaying = true;
 const cardModes = {};
 const lastCardKeys = {};
@@ -1394,6 +1660,9 @@ function switchTab(tab) {
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.setAttribute("aria-selected", btn.dataset.tab === tab ? "true" : "false");
   });
+  document.querySelectorAll(".day-chip[data-daytab]").forEach(btn => {
+    btn.setAttribute("aria-current", btn.dataset.daytab === tab ? "true" : "false");
+  });
 
   const meta = DAY_META[tab];
   const resetBtnHtml = tab !== "blueprint"
@@ -1429,6 +1698,7 @@ function switchTab(tab) {
     const st = logs[ex.id] || {};
     const done = Boolean(st.done);
     const note = (st.note || "").replace(/"/g, "&quot;");
+    const pCls = ex.prio === "leg" ? "leg" : (ex.prio === "arm" ? "arm" : "std");
     return `
       <article id="card-${ex.id}" class="card ex-card ${done ? "is-done" : ""}">
         <div class="ex-head">
@@ -1436,7 +1706,7 @@ function switchTab(tab) {
             <h3 class="ex-title">${ex.name}</h3>
             <div class="ex-target">${ex.target}</div>
           </div>
-          <span class="ex-legend">Cơ đỏ • Dây xanh</span>
+          <span class="prio-pill ${pCls}">${ex.prioText}</span>
         </div>
 
         <div class="svg-stage">
@@ -1464,7 +1734,7 @@ function switchTab(tab) {
                 <input type="checkbox" ${done ? "checked" : ""} onchange="toggleDone('${ex.id}', this.checked)" />
                 Xong
               </label>
-              <input class="weight-input" type="text" value="${note}" placeholder="Màu dây / rep (vd: Đen × 14)" oninput="saveWeight('${ex.id}', this.value)" />
+              <input class="weight-input" type="text" value="${note}" placeholder="Màu dây / rep (vd: Đen × 12)" oninput="saveWeight('${ex.id}', this.value)" />
             </div>
           </div>
         </div>
@@ -1524,7 +1794,7 @@ function updateCalc() {
   const age = Math.max(15, Number(document.getElementById("calcAge").value) || 25);
   const weight = Math.max(35, Number(document.getElementById("calcWeight").value) || 68);
   const height = Math.max(130, Number(document.getElementById("calcHeight").value) || 172);
-  const act = Number(document.getElementById("calcActivity").value) || 1.55;
+  const act = Number(document.getElementById("calcActivity").value) || 1.60;
   const delta = Number(document.getElementById("calcGoal").value) || 250;
 
   const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === "male" ? 5 : -161);
@@ -1545,7 +1815,7 @@ function updateCalc() {
   document.getElementById("outCarbs").textContent = `${carbs} g`;
 }
 
-switchTab("upper1");
+switchTab("leg1");
 requestAnimationFrame(updateFrame);
 </script>
 </body>
